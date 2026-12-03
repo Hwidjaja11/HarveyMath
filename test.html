@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harvey Math — Standardized Test Edition</title>
+  <!-- Google Sans & Google Sans Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Mono:wght@500;700&family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-gold: #d97706;
+      --accent-gold-hover: #b45309;
+      --accent-gold-bg: #fef3c7;
+      --accent-green: #16a34a;
+      --accent-green-bg: #dcfce7;
+      --accent-red: #dc2626;
+      --accent-red-bg: #fee2e2;
+      --bubble-fill: #1e293b;
+      --font-main: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Google Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-modal: 0 24px 48px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean Rounded Harvey Math Header */
+    header {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .exam-badge {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-gold {
+      background-color: var(--accent-gold);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.22);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn-soft {
+      background-color: #f1f5f9;
+      color: var(--text-primary);
+      border-color: transparent;
+    }
+
+    .btn-soft:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-danger {
+      background-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background-color: #b91c1c;
+    }
+
+    /* Tier Pills & Controls Strip */
+    .control-bar {
+      max-width: 1200px;
+      width: 100%;
+      margin: 1.1rem auto 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .tier-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .tier-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #ffffff;
+      padding: 0.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tier-pill {
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tier-pill:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: #f1f5f9;
+    }
+
+    .tier-pill.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .tier-pill.gift-pill.active {
+      background: var(--accent-gold);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+
+    .tier-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .sub-controls-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .selectors {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .field-group label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    select, input[type="text"], input[type="password"], input[type="number"] {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.52rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .stat-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .timer-pill {
+      background: var(--accent-blue-soft);
+      border-color: #bfdbfe;
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      display: none;
+    }
+
+    .timer-pill.active {
+      display: inline-flex;
+    }
+
+    /* Active Gift Banner */
+    .gift-banner-wrap {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0.85rem auto 0 auto;
+      padding: 0 1rem;
+      display: none;
+    }
+
+    .gift-banner-wrap.active {
+      display: block;
+    }
+
+    .gift-banner {
+      background-color: var(--accent-gold-bg);
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .gift-banner-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    .gift-chip {
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Main Standardized Test Split Workspace */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 1rem auto 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .q-badge {
+      background: var(--text-primary);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Question Booklet Styling */
+    .question-body {
+      padding: 1.5rem;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .tag-hard {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .question-prompt {
+      font-family: var(--font-main);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: #0f172a;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .choice-display {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.05rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      transition: all 0.12s ease;
+    }
+
+    .choice-display.selected-preview {
+      background: var(--accent-blue-soft);
+      border-color: #93c5fd;
+    }
+
+    .choice-letter-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .grid-in-directions {
+      background: var(--accent-blue-soft);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      font-size: 0.88rem;
+      color: #1e40af;
+    }
+
+    /* Optical Scantron Bubble Sheet Styling */
+    .scantron-body {
+      padding: 1.35rem;
+      background: #ffffff;
+    }
+
+    .scantron-instructions {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* A B C D E Bubble Row */
+    .mc-bubble-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mc-q-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+
+    .bubble-group {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .bubble-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #475569;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .bubble-btn:hover {
+      background: #e2e8f0;
+      transform: scale(1.04);
+    }
+
+    .bubble-btn.filled {
+      background: var(--bubble-fill);
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: inset 0 0 0 2px #ffffff, 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    .bubble-btn.correct-highlight {
+      background: var(--accent-green);
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .bubble-btn.wrong-highlight {
+      background: var(--accent-red);
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    /* Student-Produced Response (Grid-In Scantron Matrix) */
+    .gridin-container {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .gridin-header-boxes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-width: 280px;
+      margin: 0 auto 0.75rem auto;
+    }
+
+    .digit-readout {
+      height: 42px;
+      border: 2px solid #334155;
+      background: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .gridin-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .gridin-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      border-right: 1px dashed #cbd5e1;
+      padding-right: 3px;
+    }
+
+    .gridin-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .mini-bubble {
+      width: 34px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #475569;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .mini-bubble:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .mini-bubble.filled {
+      background: var(--bubble-fill);
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .mini-bubble:disabled {
+      opacity: 0.2;
+      cursor: not-allowed;
+    }
+
+    .gridin-tools {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    /* Action Footer inside Scantron */
+    .scantron-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .scantron-actions .btn {
+      flex: 1;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.92rem;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--accent-green-bg);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.incorrect {
+      background: var(--accent-red-bg);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .explanation-text {
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 1.1rem 1.4rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 1.35rem 1.4rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-footer {
+      padding: 0.95rem 1.4rem;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 0.3rem;
+      border-radius: var(--radius-pill);
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 0.48rem 0.85rem;
+      font-family: var(--font-main);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: var(--radius-pill);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--accent-blue);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .gen-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .gen-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code-output-box {
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      word-break: break-all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .saved-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      background: var(--bg-subtle);
+    }
+
+    .msg-inline {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .msg-inline.error {
+      display: block;
+      background: var(--accent-red-bg);
+      color: var(--accent-red);
+    }
+
+    .msg-inline.success {
+      display: block;
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-group">
+      <div class="brand-logo">H</div>
+      <h1>Harvey Math</h1>
+      <span class="exam-badge">Standardized Test</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-gold" id="btnOpenRedeem">Redeem Gift Code</button>
+      <button class="btn btn-soft" id="btnOpenAdmin">Generator</button>
+    </div>
+  </header>
+
+  <!-- Tier Pills & Topic Controls -->
+  <div class="control-bar">
+    <div class="tier-pills-row">
+      <div class="tier-pills" role="tablist" aria-label="Grade Level Tiers">
+        <button type="button" class="tier-pill" data-tier="elem">Grades 1–5</button>
+        <button type="button" class="tier-pill" data-tier="mid">Grades 6–8</button>
+        <button type="button" class="tier-pill active" data-tier="hs">High School</button>
+        <button type="button" class="tier-pill gift-pill" data-tier="gift" id="pillGiftTier" disabled>Gifts (Extra Hard)</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-pill timer-pill" id="timerPill">Time: <span id="timerDisplay">00:00</span></div>
+        <div class="stat-pill" id="modeIndicator">Standard Practice Mode</div>
+        <div class="stat-pill">Score: <span id="statCorrect">0</span> / <span id="statTotal">0</span></div>
+      </div>
+    </div>
+
+    <div class="sub-controls-card">
+      <div class="selectors">
+        <div class="field-group">
+          <label for="selectTopic">Math Topic</label>
+          <select id="selectTopic"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="selectSubLevel">Difficulty Level</label>
+          <select id="selectSubLevel">
+            <option value="1">Level 1 — Standard</option>
+            <option value="2">Level 2 — Proficient</option>
+            <option value="3">Level 3 — Advanced</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="selectFormat">Bubble Sheet Format</label>
+          <select id="selectFormat">
+            <option value="mixed">Mixed (A–E &amp; Grid-In)</option>
+            <option value="mc">Multiple Choice (A B C D E)</option>
+            <option value="grid">Student-Produced (Grid-In)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Gift Pack Banner -->
+  <div class="gift-banner-wrap" id="giftBannerWrap">
+    <div class="gift-banner">
+      <div class="gift-banner-info">
+        <span class="gift-chip">GIFT PACK</span>
+        <span id="giftBannerLabel">Extra Hard Challenge</span>
+        <span>•</span>
+        <span id="giftBannerSpecs"></span>
+        <span>•</span>
+        <span id="giftBannerRemaining">5 questions remaining</span>
+      </div>
+      <button type="button" class="btn btn-danger" id="btnDeleteGiftPrompt" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;">Delete Gift</button>
+    </div>
+  </div>
+
+  <!-- Main Exam Booklet & Optical Bubble Sheet -->
+  <main>
+    <!-- Left: Exam Question Booklet -->
+    <section class="panel" aria-label="Test Booklet">
+      <div class="panel-header">
+        <span class="panel-title">Section 1 • Mathematics Test Booklet</span>
+        <span class="q-badge" id="questionNumberBadge">Q1</span>
+      </div>
+      <div class="question-body">
+        <div class="question-meta" id="questionMetaTags"></div>
+        <div class="question-prompt" id="questionPrompt">Loading...</div>
+        <div id="questionChoicesArea"></div>
+      </div>
+    </section>
+
+    <!-- Right: Optical Scantron Bubble Sheet -->
+    <section class="panel" aria-label="Answer Sheet">
+      <div class="panel-header">
+        <span class="panel-title">Optical Bubble Sheet</span>
+        <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-secondary);">Click dot to fill</span>
+      </div>
+      <div class="scantron-body">
+        <div class="scantron-instructions">
+          <span id="scantronInstructionText">Select one bubble (A–E)</span>
+          <span>Item <strong id="scantronItemNum">1</strong></span>
+        </div>
+
+        <!-- Multiple Choice A-E Bubble Strip -->
+        <div id="mcBubbleSection">
+          <div class="mc-bubble-row">
+            <span class="mc-q-num" id="mcRowNum">1.</span>
+            <div class="bubble-group" id="mcBubblesContainer">
+              <button type="button" class="bubble-btn" data-choice="A">A</button>
+              <button type="button" class="bubble-btn" data-choice="B">B</button>
+              <button type="button" class="bubble-btn" data-choice="C">C</button>
+              <button type="button" class="bubble-btn" data-choice="D">D</button>
+              <button type="button" class="bubble-btn" data-choice="E">E</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student-Produced Response (Digit Grid-In Bubbles) -->
+        <div id="gridInSection" style="display: none;">
+          <div class="gridin-container">
+            <div class="gridin-header-boxes" id="gridinReadoutBoxes">
+              <div class="digit-readout" data-col="0"></div>
+              <div class="digit-readout" data-col="1"></div>
+              <div class="digit-readout" data-col="2"></div>
+              <div class="digit-readout" data-col="3"></div>
+              <div class="digit-readout" data-col="4"></div>
+            </div>
+            <div class="gridin-matrix" id="gridinMatrix"></div>
+            <div class="gridin-tools">
+              <button type="button" class="btn btn-outline" id="btnClearGrid" style="font-size: 0.8rem; padding: 0.35rem 0.85rem;">Clear Dots</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scantron-actions">
+          <button type="button" class="btn btn-primary" id="btnSubmitAnswer">Submit</button>
+          <button type="button" class="btn btn-outline" id="btnSkipQuestion">Skip</button>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox">
+          <strong id="feedbackHeadline"></strong>
+          <div class="explanation-text" id="feedbackExplanation"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: Redeem Gift Code -->
+  <div class="modal-backdrop" id="modalRedeem">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Redeem Gift Code</h2>
+        <button type="button" class="btn btn-soft" data-close="modalRedeem" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="inputGiftCode">Paste Cross-Computer Gift Code (Case-Sensitive)</label>
+          <input type="text" id="inputGiftCode" placeholder="Paste code here..." autocomplete="off" />
+        </div>
+        <div class="msg-inline" id="redeemMsg"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="modalRedeem">Cancel</button>
+        <button type="button" class="btn btn-gold" id="btnConfirmRedeem">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Admin Password Required -->
+  <div class="modal-backdrop" id="modalAdminAuth">
+    <div class="modal-card" style="max-width: 410px;">
+      <div class="modal-header">
+        <h2>Admin Password Required</h2>
+        <button type="button" class="btn btn-soft" data-close="modalAdminAuth" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="inputAdminPass">Enter Password (Default: harvey2026)</label>
+          <input type="password" id="inputAdminPass" placeholder="Enter Password" />
+        </div>
+        <div class="msg-inline" id="adminAuthMsg"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="modalAdminAuth">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnVerifyAdmin">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Generator (Gift Code Admin with Expanded Customization) -->
+  <div class="modal-backdrop" id="modalGiftAdmin">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Generator</h2>
+        <button type="button" class="btn btn-soft" data-close="modalGiftAdmin" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tabCreate">Create Code</button>
+          <button type="button" class="tab-btn" data-tab="tabSaved">Saved</button>
+          <button type="button" class="tab-btn" data-tab="tabUsed">Used Codes</button>
+        </div>
+
+        <!-- Tab 1: Create Code -->
+        <div id="tabCreate" class="tab-pane" style="display: flex; flex-direction: column; gap: 0.9rem;">
+          <div class="field-group">
+            <label for="adminMemo">Custom Memo / Label (Unlimited Length)</label>
+            <input type="text" id="adminMemo" placeholder="e.g., AP Calculus & Trig Mock Section" />
+          </div>
+
+          <div class="gen-grid-2">
+            <div class="field-group">
+              <label for="adminCount">Number of Questions (1–50)</label>
+              <input type="number" id="adminCount" min="1" max="50" value="5" />
+            </div>
+
+            <div class="field-group">
+              <label for="adminHardTopic">Hard Math Topic</label>
+              <select id="adminHardTopic">
+                <option value="all">All Harder Topics (Random Mix)</option>
+                <option value="simplify">Simplifying Algebra</option>
+                <option value="factoring">Factoring Quadratics</option>
+                <option value="quadratics">Quadratics (Solve for x)</option>
+                <option value="logarithms">Logarithms</option>
+                <option value="trigonometry">Trigonometry (Unit Circle)</option>
+                <option value="calculus">Calculus (Derivatives)</option>
+                <option value="systems">Systems of Equations</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="gen-grid-2">
+            <div class="field-group">
+              <label for="adminIntensity">Challenge Intensity</label>
+              <select id="adminIntensity">
+                <option value="1">Standard Extra Hard</option>
+                <option value="2">Honors / Competition</option>
+                <option value="3">Olympiad / Extreme</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="adminFormat">Bubble Format Lock</label>
+              <select id="adminFormat">
+                <option value="mixed">Mixed (A–E &amp; Grid-In)</option>
+                <option value="mc">Multiple Choice (A–E Only)</option>
+                <option value="grid">Grid-In Digits Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="gen-grid-2">
+            <div class="field-group">
+              <label for="adminTimeLimit">Section Time Limit</label>
+              <select id="adminTimeLimit">
+                <option value="0">Untimed Practice</option>
+                <option value="300">5 Minutes</option>
+                <option value="600">10 Minutes</option>
+                <option value="900">15 Minutes</option>
+                <option value="1500">25 Minutes (SAT Module)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="adminHintRule">Explanations &amp; Solutions</label>
+              <select id="adminHintRule">
+                <option value="show">Show Step-by-Step Solutions</option>
+                <option value="exam">Strict Exam Mode (Hide Solutions)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="generatedCodeWrapper" style="display: none;">
+            <label style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary);">CROSS-COMPUTER GIFT CODE</label>
+            <div class="code-output-box" style="margin-top: 0.3rem;">
+              <span id="generatedCodeText"></span>
+              <button type="button" class="btn btn-outline" id="btnCopyCode" style="padding: 0.3rem 0.75rem; font-size: 0.78rem; flex-shrink: 0;">Copy</button>
+            </div>
+            <div class="msg-inline" id="copyStatusMsg" style="margin-top: 0.45rem;"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Saved Created Codes -->
+        <div id="tabSaved" class="tab-pane" style="display: none; flex-direction: column; gap: 0.75rem;">
+          <p style="font-size: 0.84rem; color: var(--text-secondary);">Generated codes saved in this browser for quick reuse:</p>
+          <div class="saved-list" id="savedCreatedList"></div>
+        </div>
+
+        <!-- Tab 3: Used Codes -->
+        <div id="tabUsed" class="tab-pane" style="display: none; flex-direction: column; gap: 0.75rem;">
+          <p style="font-size: 0.84rem; color: var(--text-secondary);">
+            These redeemed one-time codes are stored in browser memory so they cannot be reused on this device. Delete them to free up storage.
+          </p>
+          <div style="font-size: 0.84rem; font-weight: 700;" id="usedStorageStats">0 saved codes • 0 bytes used</div>
+          <div class="saved-list" id="usedCodesList"></div>
+          <div>
+            <button type="button" class="btn btn-danger" id="btnDeleteAllUsed" style="font-size: 0.82rem;">Delete All Saved</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="modalGiftAdmin">Close</button>
+        <button type="button" class="btn btn-primary" id="btnGenerateCode">Generate Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Delete Claimed Gift Confirmation -->
+  <div class="modal-backdrop" id="modalDeleteGift">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2>Delete Claimed Gift?</h2>
+        <button type="button" class="btn btn-soft" data-close="modalDeleteGift" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.92rem; color: var(--text-primary);">
+          Are you sure you want to delete this gift? Remaining questions in this pack will be permanently removed.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="modalDeleteGift">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDeleteGift">Delete Gift</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         TOPIC CATALOG BY GRADE TIER
+      ========================================================= */
+      const TOPICS_BY_TIER = {
+        elem: [
+          { id: "elem_arith", name: "Multi-Digit Operations & Place Value" },
+          { id: "elem_frac", name: "Fractions & Decimals" },
+          { id: "elem_geom", name: "Perimeter, Area & Angles" },
+          { id: "elem_patterns", name: "Number Patterns & Word Problems" }
+        ],
+        mid: [
+          { id: "mid_ratios", name: "Ratios, Proportions & Percentages" },
+          { id: "mid_linear", name: "Linear Equations & Inequalities" },
+          { id: "mid_geom", name: "Pythagorean Theorem, Circles & Volume" },
+          { id: "mid_stats", name: "Probability, Mean & Data Analysis" }
+        ],
+        hs: [
+          { id: "hs_alg2", name: "Polynomials & Rational Expressions" },
+          { id: "hs_quad", name: "Quadratic Functions & Discriminants" },
+          { id: "hs_exp", name: "Exponents, Radicals & Sequences" },
+          { id: "hs_trig", name: "Right-Triangle & Unit Circle Trig" }
+        ],
+        gift: [
+          { id: "all", name: "All Harder Topics (Random Mix)" },
+          { id: "simplify", name: "Simplifying Algebra" },
+          { id: "factoring", name: "Factoring Quadratics" },
+          { id: "quadratics", name: "Quadratics (Solve for x)" },
+          { id: "logarithms", name: "Logarithms" },
+          { id: "trigonometry", name: "Trigonometry (Unit Circle)" },
+          { id: "calculus", name: "Calculus (Derivatives)" },
+          { id: "systems", name: "Systems of Equations" }
+        ]
+      };
+
+      const HARD_TOPIC_NAMES = {
+        all: "All Harder Topics (Random Mix)",
+        simplify: "Simplifying Algebra",
+        factoring: "Factoring Quadratics",
+        quadratics: "Quadratics (Solve for x)",
+        logarithms: "Logarithms",
+        trigonometry: "Trigonometry (Unit Circle)",
+        calculus: "Calculus (Derivatives)",
+        systems: "Systems of Equations"
+      };
+
+      const INTENSITY_LABELS = {
+        1: "Standard Extra Hard",
+        2: "Honors / Competition",
+        3: "Olympiad / Extreme"
+      };
+
+      /* =========================================================
+         STATE & STORAGE KEYS
+      ========================================================= */
+      const STORAGE_USED_KEY = "harvey_math_used_gift_codes_v2";
+      const STORAGE_CREATED_KEY = "harvey_math_created_gift_codes_v2";
+      const STORAGE_ACTIVE_GIFT_KEY = "harvey_math_active_gift_v2";
+      const ADMIN_PASS = "harvey2026";
+
+      let state = {
+        currentTier: "hs",
+        questionNum: 1,
+        correctCount: 0,
+        totalAnswered: 0,
+        currentQuestion: null,
+        selectedMC: null,
+        gridColumns: ["", "", "", "", ""],
+        submitted: false,
+        activeGift: loadJSON(STORAGE_ACTIVE_GIFT_KEY, null),
+        timerInterval: null,
+        secondsRemaining: 0
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      /* =========================================================
+         UTILITY MATH HELPERS
+      ========================================================= */
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function gcd(a, b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a;
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildFiveChoices(correctStr, distractors) {
+        const unique = [];
+        const seen = new Set([String(correctStr)]);
+        for (const d of distractors) {
+          const s = String(d);
+          if (!seen.has(s)) {
+            seen.add(s);
+            unique.push(s);
+          }
+          if (unique.length === 4) break;
+        }
+        let fallbackIdx = 1;
+        while (unique.length < 4) {
+          const candidate = !isNaN(Number(correctStr))
+            ? String(Number(correctStr) + fallbackIdx * 3)
+            : correctStr + " + " + fallbackIdx;
+          if (!seen.has(candidate)) {
+            seen.add(candidate);
+            unique.push(candidate);
+          }
+          fallbackIdx++;
+        }
+        const combined = shuffle([String(correctStr), ...unique]);
+        const letters = ["A", "B", "C", "D", "E"];
+        const correctLetter = letters[combined.indexOf(String(correctStr))];
+        return {
+          choices: combined.map((text, idx) => ({ letter: letters[idx], text })),
+          correctAnswer: correctLetter,
+          correctDisplay: `correctLetter({correctStr})`
+        };
+      }
+
+      /* =========================================================
+         STANDARDIZED QUESTION GENERATORS
+      ========================================================= */
+      function generateQuestion(tier, topic, level, formatPref) {
+        const lvl = Number(level);
+        let q = null;
+
+        if (tier === "gift") {
+          const giftIntensity = state.activeGift ? state.activeGift.intensity : lvl;
+          const actualTopic = topic === "all"
+            ? pick(["simplify", "factoring", "quadratics", "logarithms", "trigonometry", "calculus", "systems"])
+            : topic;
+          q = generateHardGiftQuestion(actualTopic, giftIntensity);
+        } else if (tier === "elem") {
+          q = generateElemQuestion(topic, lvl);
+        } else if (tier === "mid") {
+          q = generateMidQuestion(topic, lvl);
+        } else {
+          q = generateHSQuestion(topic, lvl);
+        }
+
+        const effectiveFormat = (tier === "gift" && state.activeGift && state.activeGift.format)
+          ? state.activeGift.format
+          : formatPref;
+
+        if (effectiveFormat === "mc" && q.type === "grid") {
+          const num = parseFloat(q.numericValue);
+          const distractors = !isNaN(num)
+            ? [num + 2, num - 1, num * 2, Math.abs(num - 4)]
+            : ["1/2", "3/4", "2/5", "5/3"];
+          const mc = buildFiveChoices(q.correctAnswer, distractors);
+          q.type = "mc";
+          q.choices = mc.choices;
+          q.correctAnswer = mc.correctAnswer;
+          q.correctDisplay = mc.correctDisplay;
+        } else if (effectiveFormat === "grid" && q.type === "mc" && q.gridEquivalent) {
+          q.type = "grid";
+          q.correctAnswer = q.gridEquivalent;
+          q.correctDisplay = q.gridEquivalent;
+          delete q.choices;
+        }
+
+        return q;
+      }
+
+      /* --- Grades 1–5 --- */
+      function generateElemQuestion(topic, lvl) {
+        if (topic === "elem_arith") {
+          const a = lvl === 1 ? randInt(14, 48) : lvl === 2 ? randInt(125, 480) : randInt(24, 65);
+          const b = lvl === 1 ? randInt(12, 39) : lvl === 2 ? randInt(115, 390) : randInt(13, 29);
+          if (lvl === 3) {
+            const ans = a * b;
+            return {
+              tierLabel: "Grades 1–5",
+              topicLabel: "Multi-Digit Operations",
+              type: "grid",
+              prompt: `What is the product of ${a} and ${b}?`,
+              correctAnswer: String(ans),
+              numericValue: ans,
+              correctDisplay: String(ans),
+              explanation: `Multiply ${a} × ${b} = ${ans}.`
+            };
+          }
+          const ans = a + b;
+          const mc = buildFiveChoices(ans, [ans + 10, ans - 10, ans + 2, Math.abs(a - b)]);
+          return {
+            tierLabel: "Grades 1–5",
+            topicLabel: "Multi-Digit Operations",
+            type: "mc",
+            prompt: `Compute the sum: ${a} + ${b} = ?`,
+            ...mc,
+            gridEquivalent: String(ans),
+            explanation: `Adding ${a} + ${b} yields ${ans}.`
+          };
+        }
+
+        if (topic === "elem_frac") {
+          const denom = lvl === 1 ? pick([4, 5, 8]) : pick([6, 8, 10, 12]);
+          const n1 = randInt(1, denom - 2);
+          const n2 = randInt(1, denom - n1);
+          const g = gcd(n1 + n2, denom);
+          const ansStr = (n1 + n2) / g === denom / g ? "1" : `(n1+n2)/g/{denom / g}`;
+          const mc = buildFiveChoices(ansStr, [`n1+n2/{denom * 2}`, `n1/{denom}`, `denom-1/{denom}`, `1/${denom}`]);
+          return {
+            tierLabel: "Grades 1–5",
+            topicLabel: "Fractions & Decimals",
+            type: "mc",
+            prompt: `What is n1/{denom} + n2/{denom} in simplest form?`,
+            ...mc,
+            gridEquivalent: ansStr,
+            explanation: `Add numerators: (${n1} + n2)/{denom} = n1+n2/{denom}, which simplifies to ${ansStr}.`
+          };
+        }
+
+        if (topic === "elem_geom") {
+          const w = randInt(4, 10 + lvl * 4);
+          const h = randInt(3, 9 + lvl * 3);
+          const ans = lvl === 1 ? 2 * (w + h) : w * h;
+          const label = lvl === 1 ? "perimeter" : "area";
+          return {
+            tierLabel: "Grades 1–5",
+            topicLabel: "Perimeter, Area & Angles",
+            type: "grid",
+            prompt: `A rectangle has a length of ${w} units and a width of ${h} units. What is its ${label}?`,
+            correctAnswer: String(ans),
+            numericValue: ans,
+            correctDisplay: String(ans),
+            explanation: lvl === 1
+              ? `Perimeter = 2(${w} + ${h}) = ${ans}.`
+              : `Area = ${w} × ${h} = ${ans}.`
+          };
+        }
+
+        const start = randInt(3, 15);
+        const step = randInt(3, 6 + lvl * 3);
+        const seq = [start, start + step, start + 2 * step, start + 3 * step];
+        const ans = start + 4 * step;
+        const mc = buildFiveChoices(ans, [ans + step, ans - 1, seq[3] + 1, ans + 2]);
+        return {
+          tierLabel: "Grades 1–5",
+          topicLabel: "Number Patterns",
+          type: "mc",
+          prompt: `Find the next number in the arithmetic sequence: ${seq.join(", ")}, ___`,
+          ...mc,
+          gridEquivalent: String(ans),
+          explanation: `Each term increases by ${step}. ${seq[3]} + ${step} = ${ans}.`
+        };
+      }
+
+      /* --- Grades 6–8 --- */
+      function generateMidQuestion(topic, lvl) {
+        if (topic === "mid_ratios") {
+          const pct = lvl === 1 ? pick([10, 20, 25, 50]) : lvl === 2 ? pick([15, 30, 40, 75]) : pick([12, 35, 45, 65]);
+          const base = randInt(4, 16) * 20;
+          const ans = (pct / 100) * base;
+          return {
+            tierLabel: "Grades 6–8",
+            topicLabel: "Ratios & Percentages",
+            type: "grid",
+            prompt: `What is ${pct}% of ${base}?`,
+            correctAnswer: String(ans),
+            numericValue: ans,
+            correctDisplay: String(ans),
+            explanation: `${pct}% = pct/100.({pct}/100) × ${base} = ${ans}.`
+          };
+        }
+
+        if (topic === "mid_linear") {
+          const a = randInt(2, 4 + lvl * 2);
+          const x = randInt(2, 12);
+          const b = randInt(3, 18);
+          const c = a * x + b;
+          const mc = buildFiveChoices(x, [x + 1, x - 1, Math.round((c + b) / a), a + x]);
+          return {
+            tierLabel: "Grades 6–8",
+            topicLabel: "Linear Equations",
+            type: "mc",
+            prompt: `If ${a}x + ${b} = ${c}, what is the value of x?`,
+            ...mc,
+            gridEquivalent: String(x),
+            explanation: `Subtract ${b} from both sides: ${a}x = ${c - b}. Divide by ${a}: x = ${x}.`
+          };
+        }
+
+        if (topic === "mid_geom") {
+          const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]];
+          const [a, b, c] = pick(triples);
+          return {
+            tierLabel: "Grades 6–8",
+            topicLabel: "Pythagorean Theorem",
+            type: "grid",
+            prompt: `A right triangle has legs of length ${a} and ${b}. What is the length of the hypotenuse?`,
+            correctAnswer: String(c),
+            numericValue: c,
+            correctDisplay: String(c),
+            explanation: `Using a² + b² = c²: ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}, so c = ${c}.`
+          };
+        }
+
+        const m = randInt(10, 22);
+        const vals = [m - 4, m - 1, m + 2, m + 3];
+        const mc = buildFiveChoices(m, [m + 1, m - 1, m + 2, m - 2]);
+        return {
+          tierLabel: "Grades 6–8",
+          topicLabel: "Statistics & Mean",
+          type: "mc",
+          prompt: `What is the arithmetic mean of the data set {${vals.join(", ")}}?`,
+          ...mc,
+          gridEquivalent: String(m),
+          explanation: `Sum = ${vals.reduce((s, v) => s + v, 0)}. Divide by 4 values: ${vals.reduce((s, v) => s + v, 0)} / 4 = ${m}.`
+        };
+      }
+
+      /* --- High School --- */
+      function generateHSQuestion(topic, lvl) {
+        if (topic === "hs_alg2") {
+          const a = randInt(2, 6);
+          const b = randInt(2, 7);
+          const x = randInt(2, 5);
+          const val = (a * x + b) * (x - 1);
+          const mc = buildFiveChoices(val, [val + a, val - b, (a * x - b) * (x + 1), a * x * x + b]);
+          return {
+            tierLabel: "High School",
+            topicLabel: "Polynomials",
+            type: "mc",
+            prompt: `Evaluate the polynomial P(x) = (${a}x + ${b})(x − 1) when x = ${x}.`,
+            ...mc,
+            gridEquivalent: String(val),
+            explanation: `P(x)=({a}(${x}) + b)({x} − 1) = (a*x+b)({x - 1}) = ${val}.`
+          };
+        }
+
+        if (topic === "hs_quad") {
+          const r1 = randInt(2, 6);
+          const r2 = randInt(r1 + 1, 9);
+          const b = -(r1 + r2);
+          const c = r1 * r2;
+          return {
+            tierLabel: "High School",
+            topicLabel: "Quadratic Functions",
+            type: "grid",
+            prompt: `What is the positive sum of the roots of the equation x² ${b >= 0 ? "+ " + b : "− " + Math.abs(b)}x + ${c} = 0?`,
+            correctAnswer: String(r1 + r2),
+            numericValue: r1 + r2,
+            correctDisplay: String(r1 + r2),
+            explanation: `By Vieta's formulas, the sum of roots of x² + bx + c = 0 is −b = ${r1 + r2}.`
+          };
+        }
+
+        if (topic === "hs_exp") {
+          const base = pick([2, 3, 5]);
+          const e1 = randInt(2, 4);
+          const e2 = randInt(1, 3);
+          const ans = e1 + e2 + lvl;
+          const mc = buildFiveChoices(ans, [e1 * e2, ans + 1, ans - 1, e1 + e2]);
+          return {
+            tierLabel: "High School",
+            topicLabel: "Exponents & Radicals",
+            type: "mc",
+            prompt: `If ${base}^${e1} · ${base}^${e2} · ${base}^${lvl} = ${base}^k, what is the value of k?`,
+            ...mc,
+            gridEquivalent: String(ans),
+            explanation: `When multiplying powers with the same base, add exponents: ${e1} + ${e2} + ${lvl} = ${ans}.`
+          };
+        }
+
+        const items = [
+          { q: "What is the exact value of sin(30°)?", ans: "1/2", dist: ["√3/2", "√2/2", "1", "0"] },
+          { q: "What is the exact value of cos(60°)?", ans: "1/2", dist: ["√3/2", "√2/2", "1", "0"] },
+          { q: "What is the exact value of tan(45°)?", ans: "1", dist: ["0", "√3", "1/2", "√2"] },
+          { q: "What is the exact value of sin(90°)?", ans: "1", dist: ["0", "1/2", "√3/2", "-1"] }
+        ];
+        const chosen = pick(items);
+        const mc = buildFiveChoices(chosen.ans, chosen.dist);
+        return {
+          tierLabel: "High School",
+          topicLabel: "Trigonometry",
+          type: "mc",
+          prompt: chosen.q,
+          ...mc,
+          explanation: `From standard special right triangles, ${chosen.q.replace("What is the exact value of ", "").replace("?", "")} = ${chosen.ans}.`
+        };
+      }
+
+      /* --- Extra Hard Gift Pack Questions (Scaled by Intensity) --- */
+      function generateHardGiftQuestion(topic, intensity = 1) {
+        const scale = Number(intensity) || 1;
+
+        if (topic === "simplify") {
+          const a = randInt(2, 4 + scale * 2);
+          const b = randInt(2, 5 + scale * 2);
+          const c = scale > 1 ? randInt(2, 6) : 0;
+          const ans = c > 0 ? `${a + b}x² − a*b+cx`:`{a + b}x² − ${a * b}x`;
+          const prompt = c > 0
+            ? `Expand and simplify: x(${a}x − ${a * b}) + ${b}x² − ${c}x`
+            : `Expand and simplify: x(${a}x − ${a * b}) + ${b}x²`;
+          const mc = buildFiveChoices(ans, [
+            `${a + b}x² + ${a * b + c}x`,
+            `${a * b}x² − ${a + b}x`,
+            `${a + b}x − ${a * b + c}`,
+            `${a + b + 1}x² − ${a * b + c}x`
+          ]);
+          return {
+            tierLabel: "Gifts (Extra Hard)",
+            topicLabel: "Simplifying Algebra",
+            isGift: true,
+            type: "mc",
+            prompt,
+            ...mc,
+            explanation: `Distribute x to get ${a}x² − ${a * b}x, then combine like terms to obtain ${ans}.`
+          };
+        }
+
+        if (topic === "factoring") {
+          const lead = scale === 3 ? 2 : 1;
+          const p = randInt(2, 6 + scale);
+          const q = randInt(2, 6 + scale);
+          const b = lead * (-q) + p;
+          const c = -p * q;
+          const bTerm = b === 0 ? "" : b > 0 ? `+ ${b}x ` : `− ${Math.abs(b)}x `;
+          const leadStr = lead === 1 ? "x²" : `${lead}x²`;
+          const ans = lead === 1 ? `(x + ${p})(x − q)`:`({lead}x + ${p})(x − ${q})`;
+          const mc = buildFiveChoices(ans, [
+            `(${lead === 1 ? "" : lead}x − ${p})(x + ${q})`,
+            `(${lead === 1 ? "" : lead}x + ${p})(x + ${q})`,
+            `(${lead === 1 ? "" : lead}x − ${p})(x − ${q})`,
+            `(${lead === 1 ? "" : lead}x + ${p + 1})(x − ${q})`
+          ]);
+          return {
+            tierLabel: "Gifts (Extra Hard)",
+            topicLabel: "Factoring Quadratics",
+            isGift: true,
+            type: "mc",
+            prompt: `Factor completely: ${leadStr} ${bTerm}− ${Math.abs(c)}`,
+            ...mc,
+            explanation: `Expanding ${ans} yields ${leadStr} ${bTerm}− ${Math.abs(c)}.`
+          };
+        }
+
+        if (topic === "quadratics") {
+          const r1 = randInt(2, 5 + scale);
+          const r2 = randInt(r1 + 1, 8 + scale * 2);
+          const sum = r1 + r2;
+          const prod = r1 * r2;
+          return {
+            tierLabel: "Gifts (Extra Hard)",
+            topicLabel: "Quadratics (Solve for x)",
+            isGift: true,
+            type: "grid",
+            prompt: `If x² − ${sum}x + ${prod} = 0 and x > ${r1}, what is the value of x?`,
+            correctAnswer: String(r2),
+            numericValue: r2,
+            correctDisplay: String(r2),
+            explanation: `Factoring gives (x − ${r1})(x − ${r2}) = 0, so x = ${r1} or x = ${r2}. Since x > ${r1}, x = ${r2}.`
+          };
+        }
+
+        if (topic === "logarithms") {
+          const base = pick([2, 3, 4, 5]);
+          const exp = randInt(3, 4 + Math.min(2, scale));
+          const arg = Math.pow(base, exp);
+          const extra = scale >= 2 ? randInt(2, 5) : 0;
+          const ans = exp + extra;
+          const prompt = extra > 0
+            ? `Evaluate: log_base({arg}) + ${extra}`
+            : `Evaluate: log_base({arg})`;
+          return {
+            tierLabel: "Gifts (Extra Hard)",
+            topicLabel: "Logarithms",
+            isGift: true,
+            type: "grid",
+            prompt,
+            correctAnswer: String(ans),
+            numericValue: ans,
+            correctDisplay: String(ans),
+            explanation: `Since ${base}^${exp} = ${arg}, log_${base}(${arg}) = exp{extra > 0 ? `, plus ${extra} = ${ans}` : ""}.`
+          };
+        }
+
+        if (topic === "trigonometry") {
+          const items = [
+            { q: "On the unit circle, what is cos(5π/3)?", ans: "1/2", dist: ["-1/2", "√3/2", "-√3/2", "√2/2"] },
+            { q: "On the unit circle, what is sin(7π/6)?", ans: "-1/2", dist: ["1/2", "-√3/2", "√3/2", "-√2/2"] },
+            { q: "On the unit circle, what is tan(3π/4)?", ans: "-1", dist: ["1", "0", "-√3", "√3"] },
+            { q: "On the unit circle, what is sec(π/3)?", ans: "2", dist: ["1/2", "√2", "2√3/3", "-2"] },
+            { q: "On the unit circle, what is csc(5π/6)?", ans: "2", dist: ["-2", "1/2", "-1/2", "√2"] }
+          ];
+          const chosen = pick(items);
+          const mc = buildFiveChoices(chosen.ans, chosen.dist);
+          return {
+            tierLabel: "Gifts (Extra Hard)",
+            topicLabel: "Trigonometry (Unit Circle)",
+            isGift: true,
+            type: "mc",
+            prompt: chosen.q,
+            ...mc,
+            explanation: `Using unit circle quadrant signs and reference angles, ${chosen.q.replace("On the unit circle, what is ", "").replace("?", "")} = ${chosen.ans}.`
+          };
+        }
+
+        if (topic === "calculus") {
+          const a = randInt(2, 4 + scale);
+          const n = randInt(3, 3 + Math.min(2, scale));
+          const b = randInt(2, 7);
+          const xVal = randInt(1, 3);
+          const derivAtX = a * n * Math.pow(xVal, n - 1) + b;
+          return {
+            tierLabel: "Gifts (Extra Hard)",
+            topicLabel: "Calculus (Derivatives)",
+            isGift: true,
+            type: "grid",
+            prompt: `Let f(x) = ${a}x^${n} + bx-9.Whatisthevalueoff'({xVal})?`,
+            correctAnswer: String(derivAtX),
+            numericValue: derivAtX,
+            correctDisplay: String(derivAtX),
+            explanation: `By the power rule, f'(x) = ${a * n}x^${n - 1} + ${b}. Evaluating at x = ${xVal} gives a*n({xVal}^${n - 1}) + ${b} = ${derivAtX}.`
+          };
+        }
+
+        const x = randInt(2, 6 + scale);
+        const y = randInt(1, 5 + scale);
+        const c1 = 2 * x + 3 * y;
+        const c2 = 4 * x - y;
+        return {
+          tierLabel: "Gifts (Extra Hard)",
+          topicLabel: "Systems of Equations",
+          isGift: true,
+          type: "grid",
+          prompt: `If 2x + 3y = ${c1} and 4x − y = ${c2}, what is the value of x + y?`,
+          correctAnswer: String(x + y),
+          numericValue: x + y,
+          correctDisplay: String(x + y),
+          explanation: `From the second equation, y = 4x − ${c2}. Substituting yields x = ${x}, y = ${y}, so x + y = ${x + y}.`
+        };
+      }
+
+      /* =========================================================
+         EXACT GIFT CODE ENCODING / DECODING SYSTEM (HARVEY MATH)
+         Encodes count, topic, memo + extra customization options
+         Format: HM-<Base64Payload>-<Checksum>
+      ========================================================= */
+      function computeChecksum(str) {
+        let hash = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+      }
+
+      function createGiftCode(options) {
+        const payload = {
+          v: 2,
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          m: (options.memo || "").trim() || "Extra Hard Math Pack",
+          c: Math.max(1, Math.min(50, Number(options.count) || 5)),
+          t: HARD_TOPIC_NAMES[options.topic] ? options.topic : "all",
+          i: Number(options.intensity) || 1,
+          f: options.format || "mixed",
+          s: Number(options.timeLimit) || 0,
+          h: options.hintRule || "show"
+        };
+        const jsonStr = JSON.stringify(payload);
+        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+        const sig = computeChecksum(encoded);
+        return `HM-encoded-{sig}`;
+      }
+
+      function parseAndValidateGiftCode(rawCode) {
+        const trimmed = rawCode.trim();
+        const parts = trimmed.split("-");
+        if (parts.length !== 3 || (parts[0] !== "HM" && parts[0] !== "HM1")) {
+          return { valid: false, error: "Invalid gift code format. Codes are case-sensitive." };
+        }
+        const [, encoded, sig] = parts;
+        if (computeChecksum(encoded) !== sig) {
+          return { valid: false, error: "Code verification failed. Check for missing or altered characters." };
+        }
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          const data = JSON.parse(jsonStr);
+          if (!data || typeof data.c !== "number" || !data.id) {
+            return { valid: false, error: "Corrupted gift payload." };
+          }
+          return { valid: true, code: trimmed, data };
+        } catch (e) {
+          return { valid: false, error: "Unable to decode gift package." };
+        }
+      }
+
+      /* =========================================================
+         DOM RENDERING & SCANTRON MATRIX SETUP
+      ========================================================= */
+      const selectTopic = document.getElementById("selectTopic");
+      const selectSubLevel = document.getElementById("selectSubLevel");
+      const selectFormat = document.getElementById("selectFormat");
+      const pillGiftTier = document.getElementById("pillGiftTier");
+
+      function setActiveTier(tier) {
+        if (tier === "gift" && (!state.activeGift || state.activeGift.remaining <= 0)) {
+          return;
+        }
+        state.currentTier = tier;
+        document.querySelectorAll(".tier-pill").forEach((pill) => {
+          pill.classList.toggle("active", pill.dataset.tier === tier);
+        });
+        populateTopicsDropdown();
+        syncGiftBannerUI();
+      }
+
+      function populateTopicsDropdown() {
+        const tier = state.currentTier;
+        const list = TOPICS_BY_TIER[tier] || TOPICS_BY_TIER.hs;
+        selectTopic.innerHTML = "";
+        for (const item of list) {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          opt.textContent = item.name;
+          selectTopic.appendChild(opt);
+        }
+        if (tier === "gift" && state.activeGift) {
+          selectTopic.value = state.activeGift.topic;
+          if (state.activeGift.format && state.activeGift.format !== "mixed") {
+            selectFormat.value = state.activeGift.format;
+          }
+        }
+      }
+
+      function startTimerIfNeeded(seconds) {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+        const timerPill = document.getElementById("timerPill");
+        const timerDisplay = document.getElementById("timerDisplay");
+
+        if (!seconds || seconds <= 0) {
+          timerPill.classList.remove("active");
+          return;
+        }
+
+        state.secondsRemaining = seconds;
+        timerPill.classList.add("active");
+        const updateClock = () => {
+          const mins = Math.floor(state.secondsRemaining / 60);
+          const secs = state.secondsRemaining % 60;
+          timerDisplay.textContent = `String(mins).padStart(2,"0"):{String(secs).padStart(2, "0")}`;
+        };
+        updateClock();
+
+        state.timerInterval = setInterval(() => {
+          if (state.secondsRemaining > 0) {
+            state.secondsRemaining--;
+            updateClock();
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            timerDisplay.textContent = "00:00 (Time Up)";
+          }
+        }, 1000);
+      }
+
+      function buildGridInMatrix() {
+        const matrix = document.getElementById("gridinMatrix");
+        matrix.innerHTML = "";
+        const rows = ["/", ".", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+        for (let col = 0; col < 5; col++) {
+          const colDiv = document.createElement("div");
+          colDiv.className = "gridin-col";
+          for (const symbol of rows) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mini-bubble";
+            btn.textContent = symbol;
+            btn.dataset.col = String(col);
+            btn.dataset.val = symbol;
+
+            if ((symbol === "/" && (col === 0 || col === 4)) || (symbol === "." && col === 4)) {
+              btn.disabled = true;
+            }
+
+            btn.addEventListener("click", () => {
+              if (state.submitted) return;
+              if (state.gridColumns[col] === symbol) {
+                state.gridColumns[col] = "";
+              } else {
+                state.gridColumns[col] = symbol;
+              }
+              syncGridInUI();
+            });
+            colDiv.appendChild(btn);
+          }
+          matrix.appendChild(colDiv);
+        }
+      }
+
+      function syncGridInUI() {
+        const boxes = document.querySelectorAll("#gridinReadoutBoxes .digit-readout");
+        boxes.forEach((box, idx) => {
+          box.textContent = state.gridColumns[idx] || "";
+        });
+
+        const bubbles = document.querySelectorAll("#gridinMatrix .mini-bubble");
+        bubbles.forEach((b) => {
+          const c = Number(b.dataset.col);
+          const v = b.dataset.val;
+          if (state.gridColumns[c] === v) {
+            b.classList.add("filled");
+          } else {
+            b.classList.remove("filled");
+          }
+        });
+      }
+
+      function syncGiftBannerUI() {
+        const bannerWrap = document.getElementById("giftBannerWrap");
+        const modeIndicator = document.getElementById("modeIndicator");
+
+        if (state.activeGift && state.activeGift.remaining > 0) {
+          pillGiftTier.disabled = false;
+          pillGiftTier.textContent = `Gifts (Extra Hard • ${state.activeGift.remaining})`;
+          bannerWrap.classList.add("active");
+          document.getElementById("giftBannerLabel").textContent = state.activeGift.memo;
+          const intLabel = INTENSITY_LABELS[state.activeGift.intensity] || "Extra Hard";
+          document.getElementById("giftBannerSpecs").textContent = intLabel;
+          document.getElementById("giftBannerRemaining").textContent =
+            `${state.activeGift.remaining} of ${state.activeGift.total} remaining`;
+          modeIndicator.textContent = state.currentTier === "gift" ? "Gift Challenge Mode" : "Standard Practice Mode";
+        } else {
+          state.activeGift = null;
+          saveJSON(STORAGE_ACTIVE_GIFT_KEY, null);
+          pillGiftTier.disabled = true;
+          pillGiftTier.textContent = "Gifts (Extra Hard)";
+          bannerWrap.classList.remove("active");
+          startTimerIfNeeded(0);
+          if (state.currentTier === "gift") {
+            setActiveTier("hs");
+          }
+          modeIndicator.textContent = "Standard Practice Mode";
+        }
+      }
+
+      function renderNextQuestion() {
+        state.submitted = false;
+        state.selectedMC = null;
+        state.gridColumns = ["", "", "", "", ""];
+
+        const tier = state.currentTier;
+        const topic = selectTopic.value;
+        const lvl = selectSubLevel.value;
+        const fmt = selectFormat.value;
+
+        const q = generateQuestion(tier, topic, lvl, fmt);
+        state.currentQuestion = q;
+
+        document.getElementById("questionNumberBadge").textContent = `Q${state.questionNum}`;
+        document.getElementById("scantronItemNum").textContent = String(state.questionNum);
+        document.getElementById("mcRowNum").textContent = `${state.questionNum}.`;
+
+        const metaEl = document.getElementById("questionMetaTags");
+        metaEl.innerHTML = "";
+        const tagTier = document.createElement("span");
+        tagTier.className = q.isGift ? "tag tag-hard" : "tag";
+        tagTier.textContent = q.tierLabel;
+        metaEl.appendChild(tagTier);
+
+        const tagTopic = document.createElement("span");
+        tagTopic.className = "tag";
+        tagTopic.textContent = q.topicLabel;
+        metaEl.appendChild(tagTopic);
+
+        const tagType = document.createElement("span");
+        tagType.className = "tag";
+        tagType.textContent = q.type === "mc" ? "Multiple Choice (A–E)" : "Student-Produced Response";
+        metaEl.appendChild(tagType);
+
+        document.getElementById("questionPrompt").textContent = q.prompt;
+
+        const choicesArea = document.getElementById("questionChoicesArea");
+        choicesArea.innerHTML = "";
+
+        const mcSec = document.getElementById("mcBubbleSection");
+        const gridSec = document.getElementById("gridInSection");
+        const instText = document.getElementById("scantronInstructionText");
+
+        if (q.type === "mc") {
+          mcSec.style.display = "block";
+          gridSec.style.display = "none";
+          instText.textContent = "Click dot (A, B, C, D, or E)";
+
+          const list = document.createElement("div");
+          list.className = "choices-list";
+          for (const ch of q.choices) {
+            const row = document.createElement("div");
+            row.className = "choice-display";
+            row.dataset.letter = ch.letter;
+            row.innerHTML = `<span class="choice-letter-label">ch.letter</span><span>{ch.text}</span>`;
+            list.appendChild(row);
+          }
+          choicesArea.appendChild(list);
+
+          document.querySelectorAll("#mcBubblesContainer .bubble-btn").forEach((btn) => {
+            btn.classList.remove("filled", "correct-highlight", "wrong-highlight");
+          });
+        } else {
+          mcSec.style.display = "none";
+          gridSec.style.display = "block";
+          instText.textContent = "Click dots for digits, fraction (/), or decimal (.)";
+          syncGridInUI();
+
+          const dir = document.createElement("div");
+          dir.className = "grid-in-directions";
+          dir.textContent = "Enter your numerical answer by clicking the dots in the columns on the answer sheet. Fractions (e.g., 3/4) and decimals (e.g., .75) are accepted.";
+          choicesArea.appendChild(dir);
+        }
+
+        const fb = document.getElementById("feedbackBox");
+        fb.className = "feedback-box";
+        document.getElementById("btnSubmitAnswer").disabled = false;
+      }
+
+      function normalizeNumericString(str) {
+        const clean = str.replace(/\s+/g, "");
+        if (!clean) return NaN;
+        if (clean.includes("/")) {
+          const parts = clean.split("/");
+          if (parts.length !== 2) return NaN;
+          const num = Number(parts[0]);
+          const den = Number(parts[1]);
+          if (isNaN(num) || isNaN(den) || den === 0) return NaN;
+          return num / den;
+        }
+        return Number(clean);
+      }
+
+      function handleAnswerSubmit() {
+        if (state.submitted || !state.currentQuestion) return;
+        const q = state.currentQuestion;
+        const fb = document.getElementById("feedbackBox");
+        const fbHead = document.getElementById("feedbackHeadline");
+        const fbExp = document.getElementById("feedbackExplanation");
+
+        let isCorrect = false;
+
+        if (q.type === "mc") {
+          if (!state.selectedMC) {
+            fb.className = "feedback-box show incorrect";
+            fbHead.textContent = "No Dot Selected";
+            fbExp.style.display = "block";
+            fbExp.textContent = "Please click dot A, B, C, D, or E before submitting.";
+            return;
+          }
+          isCorrect = state.selectedMC === q.correctAnswer;
+
+          document.querySelectorAll("#mcBubblesContainer .bubble-btn").forEach((btn) => {
+            const letter = btn.dataset.choice;
+            if (letter === q.correctAnswer) {
+              btn.classList.add("correct-highlight");
+            } else if (letter === state.selectedMC && !isCorrect) {
+              btn.classList.add("wrong-highlight");
+            }
+          });
+        } else {
+          const entered = state.gridColumns.join("");
+          if (!entered) {
+            fb.className = "feedback-box show incorrect";
+            fbHead.textContent = "No Digits Selected";
+            fbExp.style.display = "block";
+            fbExp.textContent = "Please click at least one digit dot before submitting.";
+            return;
+          }
+          const userVal = normalizeNumericString(entered);
+          const targetVal = normalizeNumericString(q.correctAnswer);
+          if (!isNaN(userVal) && !isNaN(targetVal)) {
+            isCorrect = Math.abs(userVal - targetVal) < 0.001;
+          } else {
+            isCorrect = entered === q.correctAnswer;
+          }
+        }
+
+        state.submitted = true;
+        state.totalAnswered++;
+        if (isCorrect) state.correctCount++;
+
+        document.getElementById("statCorrect").textContent = String(state.correctCount);
+        document.getElementById("statTotal").textContent = String(state.totalAnswered);
+        document.getElementById("btnSubmitAnswer").disabled = true;
+
+        fb.className = isCorrect ? "feedback-box show correct" : "feedback-box show incorrect";
+        fbHead.textContent = isCorrect
+          ? `Correct! Answer: ${q.correctDisplay}`
+          : `Incorrect. Correct Answer: ${q.correctDisplay}`;
+
+        const hideSolutions = q.isGift && state.activeGift && state.activeGift.hintRule === "exam";
+        if (hideSolutions) {
+          fbExp.style.display = "none";
+        } else {
+          fbExp.style.display = "block";
+          fbExp.textContent = q.explanation;
+        }
+
+        if (q.isGift && state.activeGift) {
+          state.activeGift.remaining = Math.max(0, state.activeGift.remaining - 1);
+          saveJSON(STORAGE_ACTIVE_GIFT_KEY, state.activeGift);
+          syncGiftBannerUI();
+        }
+      }
+
+      /* =========================================================
+         MODALS & GENERATOR LOGIC
+      ========================================================= */
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+
+      // Redeem Flow
+      document.getElementById("btnOpenRedeem").addEventListener("click", () => {
+        document.getElementById("inputGiftCode").value = "";
+        const msg = document.getElementById("redeemMsg");
+        msg.className = "msg-inline";
+        openModal("modalRedeem");
+      });
+
+      document.getElementById("btnConfirmRedeem").addEventListener("click", () => {
+        const raw = document.getElementById("inputGiftCode").value;
+        const msg = document.getElementById("redeemMsg");
+        const res = parseAndValidateGiftCode(raw);
+
+        if (!res.valid) {
+          msg.textContent = res.error;
+          msg.className = "msg-inline error";
+          return;
+        }
+
+        const usedCodes = loadJSON(STORAGE_USED_KEY, []);
+        if (usedCodes.some((u) => u.id === res.data.id)) {
+          msg.textContent = "This one-time gift code has already been redeemed on this browser.";
+          msg.className = "msg-inline error";
+          return;
+        }
+
+        usedCodes.unshift({
+          id: res.data.id,
+          code: res.code,
+          memo: res.data.m,
+          redeemedAt: new Date().toLocaleString()
+        });
+        saveJSON(STORAGE_USED_KEY, usedCodes);
+
+        state.activeGift = {
+          id: res.data.id,
+          memo: res.data.m,
+          total: res.data.c,
+          remaining: res.data.c,
+          topic: res.data.t,
+          intensity: res.data.i || 1,
+          format: res.data.f || "mixed",
+          timeLimit: res.data.s || 0,
+          hintRule: res.data.h || "show"
+        };
+        saveJSON(STORAGE_ACTIVE_GIFT_KEY, state.activeGift);
+
+        syncGiftBannerUI();
+        setActiveTier("gift");
+        startTimerIfNeeded(state.activeGift.timeLimit);
+        closeModal("modalRedeem");
+        state.questionNum++;
+        renderNextQuestion();
+      });
+
+      // Admin Auth Flow
+      document.getElementById("btnOpenAdmin").addEventListener("click", () => {
+        document.getElementById("inputAdminPass").value = "";
+        document.getElementById("adminAuthMsg").className = "msg-inline";
+        openModal("modalAdminAuth");
+      });
+
+      document.getElementById("btnVerifyAdmin").addEventListener("click", () => {
+        const val = document.getElementById("inputAdminPass").value;
+        const msg = document.getElementById("adminAuthMsg");
+        if (val === ADMIN_PASS) {
+          closeModal("modalAdminAuth");
+          refreshAdminLists();
+          openModal("modalGiftAdmin");
+        } else {
+          msg.textContent = "Incorrect password.";
+          msg.className = "msg-inline error";
+        }
+      });
+
+      // Generator Tabs
+      document.querySelectorAll("#modalGiftAdmin .tab-btn").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll("#modalGiftAdmin .tab-btn").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          document.querySelectorAll("#modalGiftAdmin .tab-pane").forEach((p) => (p.style.display = "none"));
+          const target = document.getElementById(tab.dataset.tab);
+          target.style.display = "flex";
+          document.getElementById("btnGenerateCode").style.display = tab.dataset.tab === "tabCreate" ? "inline-flex" : "none";
+          refreshAdminLists();
+        });
+      });
+
+      // Generate Code with Full Customization
+      document.getElementById("btnGenerateCode").addEventListener("click", () => {
+        const memo = document.getElementById("adminMemo").value;
+        const count = document.getElementById("adminCount").value;
+        const topic = document.getElementById("adminHardTopic").value;
+        const intensity = document.getElementById("adminIntensity").value;
+        const format = document.getElementById("adminFormat").value;
+        const timeLimit = document.getElementById("adminTimeLimit").value;
+        const hintRule = document.getElementById("adminHintRule").value;
+
+        const code = createGiftCode({ memo, count, topic, intensity, format, timeLimit, hintRule });
+        document.getElementById("generatedCodeText").textContent = code;
+        document.getElementById("generatedCodeWrapper").style.display = "block";
+        document.getElementById("copyStatusMsg").className = "msg-inline";
+
+        const created = loadJSON(STORAGE_CREATED_KEY, []);
+        created.unshift({
+          code,
+          memo: memo.trim() || "Extra Hard Math Pack",
+          count: Math.max(1, Math.min(50, Number(count) || 5)),
+          topicName: HARD_TOPIC_NAMES[topic] || "All Harder Topics",
+          intensityName: INTENSITY_LABELS[intensity] || "Standard"
+        });
+        saveJSON(STORAGE_CREATED_KEY, created.slice(0, 30));
+      });
+
+      // Copy Code using execCommand for iframe compatibility
+      document.getElementById("btnCopyCode").addEventListener("click", () => {
+        const codeText = document.getElementById("generatedCodeText").textContent;
+        const tempArea = document.createElement("textarea");
+        tempArea.value = codeText;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+
+        const copyMsg = document.getElementById("copyStatusMsg");
+        copyMsg.textContent = "Gift code copied to clipboard!";
+        copyMsg.className = "msg-inline success";
+      });
+
+      function refreshAdminLists() {
+        const created = loadJSON(STORAGE_CREATED_KEY, []);
+        const savedList = document.getElementById("savedCreatedList");
+        savedList.innerHTML = created.length
+          ? ""
+          : `<div style="font-size:0.84rem;color:#64748b;">No codes generated on this browser yet.</div>`;
+
+        created.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "saved-item";
+          row.innerHTML = `
+            <div>
+              <strong>item.memo</strong>({item.count} Qs • ${item.topicName} • ${item.intensityName})<br/>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:#475569;">${item.code.slice(0, 28)}...</span>
+            </div>
+          `;
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn btn-outline";
+          copyBtn.style.padding = "0.28rem 0.65rem";
+          copyBtn.style.fontSize = "0.76rem";
+          copyBtn.textContent = "Copy";
+          copyBtn.addEventListener("click", () => {
+            const ta = document.createElement("textarea");
+            ta.value = item.code;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => (copyBtn.textContent = "Copy"), 1200);
+          });
+          row.appendChild(copyBtn);
+          savedList.appendChild(row);
+        });
+
+        const used = loadJSON(STORAGE_USED_KEY, []);
+        const rawBytes = new Blob([JSON.stringify(used)]).size;
+        document.getElementById("usedStorageStats").textContent = `${used.length} saved codes • ${rawBytes} bytes used`;
+
+        const usedList = document.getElementById("usedCodesList");
+        usedList.innerHTML = used.length
+          ? ""
+          : `<div style="font-size:0.84rem;color:#64748b;">No redeemed codes stored.</div>`;
+
+        used.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "saved-item";
+          row.innerHTML = `
+            <div>
+              <strong>${item.memo}</strong><br/>
+              <span style="font-size:0.76rem;color:#64748b;">Redeemed: ${item.redeemedAt}</span>
+            </div>
+          `;
+          usedList.appendChild(row);
+        });
+      }
+
+      document.getElementById("btnDeleteAllUsed").addEventListener("click", () => {
+        saveJSON(STORAGE_USED_KEY, []);
+        refreshAdminLists();
+      });
+
+      // Delete Active Gift Flow
+      document.getElementById("btnDeleteGiftPrompt").addEventListener("click", () => {
+        openModal("modalDeleteGift");
+      });
+
+      document.getElementById("btnConfirmDeleteGift").addEventListener("click", () => {
+        state.activeGift = null;
+        saveJSON(STORAGE_ACTIVE_GIFT_KEY, null);
+        closeModal("modalDeleteGift");
+        syncGiftBannerUI();
+        state.questionNum++;
+        renderNextQuestion();
+      });
+
+      /* =========================================================
+         EVENT BINDINGS
+      ========================================================= */
+      document.querySelectorAll(".tier-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const tier = pill.dataset.tier;
+          if (tier === "gift" && (!state.activeGift || state.activeGift.remaining <= 0)) return;
+          setActiveTier(tier);
+          state.questionNum++;
+          renderNextQuestion();
+        });
+      });
+
+      document.querySelectorAll("#mcBubblesContainer .bubble-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.submitted) return;
+          const choice = btn.dataset.choice;
+          state.selectedMC = state.selectedMC === choice ? null : choice;
+          document.querySelectorAll("#mcBubblesContainer .bubble-btn").forEach((b) => {
+            b.classList.toggle("filled", b.dataset.choice === state.selectedMC);
+          });
+          document.querySelectorAll("#questionChoicesArea .choice-display").forEach((row) => {
+            row.classList.toggle("selected-preview", row.dataset.letter === state.selectedMC);
+          });
+        });
+      });
+
+      document.getElementById("btnClearGrid").addEventListener("click", () => {
+        if (state.submitted) return;
+        state.gridColumns = ["", "", "", "", ""];
+        syncGridInUI();
+      });
+
+      document.getElementById("btnSubmitAnswer").addEventListener("click", handleAnswerSubmit);
+
+      document.getElementById("btnSkipQuestion").addEventListener("click", () => {
+        state.questionNum++;
+        renderNextQuestion();
+      });
+
+      selectTopic.addEventListener("change", () => {
+        state.questionNum++;
+        renderNextQuestion();
+      });
+
+      selectSubLevel.addEventListener("change", () => {
+        state.questionNum++;
+        renderNextQuestion();
+      });
+
+      selectFormat.addEventListener("change", () => {
+        state.questionNum++;
+        renderNextQuestion();
+      });
+
+      /* =========================================================
+         INITIALIZE EXAM
+      ========================================================= */
+      buildGridInMatrix();
+      syncGiftBannerUI();
+      populateTopicsDropdown();
+      if (state.activeGift && state.activeGift.timeLimit) {
+        startTimerIfNeeded(state.activeGift.timeLimit);
+      }
+      renderNextQuestion();
+    })();
+  </script>
+</body>
+</html>
+
+
