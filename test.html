@@ -1321,6 +1321,26 @@
         return a;
       }
 
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fracStr(n, d) {
+        const g = gcd(n, d) || 1;
+        const nn = n / g;
+        const dd = d / g;
+        return dd === 1 ? String(nn) : `${nn}/${dd}`;
+      }
+
+      function gridEquivalentFor(ans) {
+        // Only answers that can be bubbled on the grid (digits, one "/" or ".")
+        return /^\d+(\/\d+)?$/.test(String(ans)) && String(ans).length <= 5 ? String(ans) : undefined;
+      }
+
       function shuffle(arr) {
         const copy = arr.slice();
         for (let i = copy.length - 1; i > 0; i--) {
@@ -1358,7 +1378,7 @@
         return {
           choices: combined.map((text, idx) => ({ letter: letters[idx], text })),
           correctAnswer: correctLetter,
-          correctDisplay: `correctLetter({correctStr})`
+          correctDisplay: `${correctLetter} (${correctStr})`
         };
       }
 
@@ -1443,16 +1463,23 @@
           const n1 = randInt(1, denom - 2);
           const n2 = randInt(1, denom - n1);
           const g = gcd(n1 + n2, denom);
-          const ansStr = (n1 + n2) / g === denom / g ? "1" : `(n1+n2)/g/{denom / g}`;
-          const mc = buildFiveChoices(ansStr, [`n1+n2/{denom * 2}`, `n1/{denom}`, `denom-1/{denom}`, `1/${denom}`]);
+          const ansStr = fracStr(n1 + n2, denom);
+          const mc = buildFiveChoices(ansStr, [
+            fracStr(n1 + n2, denom * 2),
+            fracStr(n1 * n2, denom),
+            fracStr(n1 + n2, denom + denom),
+            fracStr(Math.abs(n1 - n2) || 1, denom),
+            fracStr(denom - 1, denom),
+            `1/${denom}`
+          ]);
           return {
             tierLabel: "Grades 1–5",
             topicLabel: "Fractions & Decimals",
             type: "mc",
-            prompt: `What is n1/{denom} + n2/{denom} in simplest form?`,
+            prompt: `What is ${n1}/${denom} + ${n2}/${denom} in simplest form?`,
             ...mc,
             gridEquivalent: ansStr,
-            explanation: `Add numerators: (${n1} + n2)/{denom} = n1+n2/{denom}, which simplifies to ${ansStr}.`
+            explanation: `Add numerators: (${n1} + ${n2})/${denom} = ${n1 + n2}/${denom}, which simplifies to ${ansStr}.`
           };
         }
 
@@ -1496,7 +1523,7 @@
         if (topic === "mid_ratios") {
           const pct = lvl === 1 ? pick([10, 20, 25, 50]) : lvl === 2 ? pick([15, 30, 40, 75]) : pick([12, 35, 45, 65]);
           const base = randInt(4, 16) * 20;
-          const ans = (pct / 100) * base;
+          const ans = (pct * base) / 100;
           return {
             tierLabel: "Grades 6–8",
             topicLabel: "Ratios & Percentages",
@@ -1505,7 +1532,7 @@
             correctAnswer: String(ans),
             numericValue: ans,
             correctDisplay: String(ans),
-            explanation: `${pct}% = pct/100.({pct}/100) × ${base} = ${ans}.`
+            explanation: `${pct}% = ${pct}/100, so (${pct}/100) × ${base} = ${ans}.`
           };
         }
 
@@ -1570,7 +1597,7 @@
             prompt: `Evaluate the polynomial P(x) = (${a}x + ${b})(x − 1) when x = ${x}.`,
             ...mc,
             gridEquivalent: String(val),
-            explanation: `P(x)=({a}(${x}) + b)({x} − 1) = (a*x+b)({x - 1}) = ${val}.`
+            explanation: `P(${x}) = (${a}(${x}) + ${b})(${x} − 1) = (${a * x + b})(${x - 1}) = ${val}.`
           };
         }
 
@@ -1622,6 +1649,7 @@
           type: "mc",
           prompt: chosen.q,
           ...mc,
+          gridEquivalent: gridEquivalentFor(chosen.ans),
           explanation: `From standard special right triangles, ${chosen.q.replace("What is the exact value of ", "").replace("?", "")} = ${chosen.ans}.`
         };
       }
@@ -1634,7 +1662,7 @@
           const a = randInt(2, 4 + scale * 2);
           const b = randInt(2, 5 + scale * 2);
           const c = scale > 1 ? randInt(2, 6) : 0;
-          const ans = c > 0 ? `${a + b}x² − a*b+cx`:`{a + b}x² − ${a * b}x`;
+          const ans = `${a + b}x² − ${a * b + c}x`;
           const prompt = c > 0
             ? `Expand and simplify: x(${a}x − ${a * b}) + ${b}x² − ${c}x`
             : `Expand and simplify: x(${a}x − ${a * b}) + ${b}x²`;
@@ -1657,13 +1685,16 @@
 
         if (topic === "factoring") {
           const lead = scale === 3 ? 2 : 1;
-          const p = randInt(2, 6 + scale);
-          const q = randInt(2, 6 + scale);
+          let p, q;
+          do {
+            p = randInt(2, 6 + scale);
+            q = randInt(2, 6 + scale);
+          } while (p - lead * q === 0); // avoid a zero x-term (it makes distractors equivalent to the answer)
           const b = lead * (-q) + p;
           const c = -p * q;
           const bTerm = b === 0 ? "" : b > 0 ? `+ ${b}x ` : `− ${Math.abs(b)}x `;
           const leadStr = lead === 1 ? "x²" : `${lead}x²`;
-          const ans = lead === 1 ? `(x + ${p})(x − q)`:`({lead}x + ${p})(x − ${q})`;
+          const ans = lead === 1 ? `(x + ${p})(x − ${q})` : `(${lead}x + ${p})(x − ${q})`;
           const mc = buildFiveChoices(ans, [
             `(${lead === 1 ? "" : lead}x − ${p})(x + ${q})`,
             `(${lead === 1 ? "" : lead}x + ${p})(x + ${q})`,
@@ -1706,8 +1737,8 @@
           const extra = scale >= 2 ? randInt(2, 5) : 0;
           const ans = exp + extra;
           const prompt = extra > 0
-            ? `Evaluate: log_base({arg}) + ${extra}`
-            : `Evaluate: log_base({arg})`;
+            ? `Evaluate: log_${base}(${arg}) + ${extra}`
+            : `Evaluate: log_${base}(${arg})`;
           return {
             tierLabel: "Gifts (Extra Hard)",
             topicLabel: "Logarithms",
@@ -1717,7 +1748,7 @@
             correctAnswer: String(ans),
             numericValue: ans,
             correctDisplay: String(ans),
-            explanation: `Since ${base}^${exp} = ${arg}, log_${base}(${arg}) = exp{extra > 0 ? `, plus ${extra} = ${ans}` : ""}.`
+            explanation: `Since ${base}^${exp} = ${arg}, log_${base}(${arg}) = ${exp}${extra > 0 ? `, plus ${extra} = ${ans}` : ""}.`
           };
         }
 
@@ -1738,6 +1769,7 @@
             type: "mc",
             prompt: chosen.q,
             ...mc,
+            gridEquivalent: gridEquivalentFor(chosen.ans),
             explanation: `Using unit circle quadrant signs and reference angles, ${chosen.q.replace("On the unit circle, what is ", "").replace("?", "")} = ${chosen.ans}.`
           };
         }
@@ -1753,11 +1785,11 @@
             topicLabel: "Calculus (Derivatives)",
             isGift: true,
             type: "grid",
-            prompt: `Let f(x) = ${a}x^${n} + bx-9.Whatisthevalueoff'({xVal})?`,
+            prompt: `Let f(x) = ${a}x^${n} + ${b}x − 9. What is the value of f′(${xVal})?`,
             correctAnswer: String(derivAtX),
             numericValue: derivAtX,
             correctDisplay: String(derivAtX),
-            explanation: `By the power rule, f'(x) = ${a * n}x^${n - 1} + ${b}. Evaluating at x = ${xVal} gives a*n({xVal}^${n - 1}) + ${b} = ${derivAtX}.`
+            explanation: `By the power rule, f'(x) = ${a * n}x^${n - 1} + ${b}. Evaluating at x = ${xVal} gives ${a * n}(${xVal})^${n - 1} + ${b} = ${derivAtX}.`
           };
         }
 
@@ -1807,7 +1839,7 @@
         const jsonStr = JSON.stringify(payload);
         const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
         const sig = computeChecksum(encoded);
-        return `HM-encoded-{sig}`;
+        return `HM-${encoded}-${sig}`;
       }
 
       function parseAndValidateGiftCode(rawCode) {
@@ -1888,7 +1920,7 @@
         const updateClock = () => {
           const mins = Math.floor(state.secondsRemaining / 60);
           const secs = state.secondsRemaining % 60;
-          timerDisplay.textContent = `String(mins).padStart(2,"0"):{String(secs).padStart(2, "0")}`;
+          timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
         };
         updateClock();
 
@@ -2039,7 +2071,13 @@
             const row = document.createElement("div");
             row.className = "choice-display";
             row.dataset.letter = ch.letter;
-            row.innerHTML = `<span class="choice-letter-label">ch.letter</span><span>{ch.text}</span>`;
+            const letterEl = document.createElement("span");
+            letterEl.className = "choice-letter-label";
+            letterEl.textContent = ch.letter;
+            const textEl = document.createElement("span");
+            textEl.textContent = ch.text;
+            row.appendChild(letterEl);
+            row.appendChild(textEl);
             list.appendChild(row);
           }
           choicesArea.appendChild(list);
@@ -2307,8 +2345,8 @@
           row.className = "saved-item";
           row.innerHTML = `
             <div>
-              <strong>item.memo</strong>({item.count} Qs • ${item.topicName} • ${item.intensityName})<br/>
-              <span style="font-family:var(--font-mono);font-size:0.75rem;color:#475569;">${item.code.slice(0, 28)}...</span>
+              <strong>${escapeHTML(item.memo)}</strong> (${item.count} Qs • ${escapeHTML(item.topicName)} • ${escapeHTML(item.intensityName)})<br/>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:#475569;">${escapeHTML(item.code.slice(0, 28))}...</span>
             </div>
           `;
           const copyBtn = document.createElement("button");
@@ -2345,8 +2383,8 @@
           row.className = "saved-item";
           row.innerHTML = `
             <div>
-              <strong>${item.memo}</strong><br/>
-              <span style="font-size:0.76rem;color:#64748b;">Redeemed: ${item.redeemedAt}</span>
+              <strong>${escapeHTML(item.memo)}</strong><br/>
+              <span style="font-size:0.76rem;color:#64748b;">Redeemed: ${escapeHTML(item.redeemedAt)}</span>
             </div>
           `;
           usedList.appendChild(row);
