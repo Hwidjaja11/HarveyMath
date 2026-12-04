@@ -320,6 +320,7 @@
 
     .timer-pill.active {
       display: inline-flex;
+      gap: 0.4rem;
     }
 
     /* Active Gift Banner */
@@ -590,7 +591,7 @@
     /* Student-Produced Response (Grid-In Scantron Matrix) */
     .gridin-container {
       border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-md);
+      border-radius: 22px;
       background: var(--bg-subtle);
       padding: 1rem;
       margin-bottom: 1.25rem;
@@ -601,12 +602,12 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      max-width: 280px;
+      max-width: 300px;
       margin: 0 auto 0.75rem auto;
     }
 
     .digit-readout {
-      height: 42px;
+      height: 46px;
       border: 2px solid #334155;
       background: #ffffff;
       font-family: var(--font-mono);
@@ -615,14 +616,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: var(--radius-sm);
+      border-radius: 14px;
     }
 
     .gridin-matrix {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      max-width: 280px;
+      max-width: 300px;
       margin: 0 auto;
     }
 
@@ -633,6 +634,7 @@
       gap: 5px;
       border-right: 1px dashed #cbd5e1;
       padding-right: 3px;
+      padding-bottom: 2px;
     }
 
     .gridin-col:last-child {
@@ -641,9 +643,10 @@
     }
 
     .mini-bubble {
-      width: 34px;
-      height: 28px;
-      border-radius: var(--radius-pill);
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
       border: 1.5px solid #475569;
       background: #ffffff;
       color: #1e293b;
@@ -878,6 +881,339 @@
       background: var(--accent-green-bg);
       color: var(--accent-green);
     }
+
+    /* ---- Custom Test additions (new rules only) ---- */
+    .pending-notice {
+      display: none;
+      margin-top: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .pending-notice.show {
+      display: block;
+    }
+
+    .section-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .section-card-head {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+
+    .section-card-head .field-group {
+      flex: 1;
+    }
+
+
+    .topic-check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem 0.9rem;
+    }
+
+    @media (max-width: 520px) {
+      .topic-check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .topic-check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .topic-check input {
+      accent-color: var(--accent-blue);
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .topic-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin-left: 0.6rem;
+      font-family: var(--font-main);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .setup-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .score-hero {
+      border-radius: var(--radius-md);
+      background: var(--accent-blue-soft);
+      border: 1px solid #bfdbfe;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.9rem;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .review-item .rv-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .review-item .rv-bad {
+      color: var(--accent-red);
+      font-weight: 600;
+    }
+
+    .review-item .rv-good {
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    /* ---- Mode tabs, home cards, focused test bar, score card ---- */
+    .mode-tabs-wrap {
+      max-width: 1200px;
+      width: 100%;
+      margin: 1.1rem auto 0 auto;
+      padding: 0 1rem;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #ffffff;
+      padding: 0.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .mode-tab {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-primary);
+      background: #f1f5f9;
+    }
+
+    .mode-tab.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .mode-tab.gift-tab.active {
+      background: var(--accent-gold);
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+
+    .home-card {
+      max-width: 1200px;
+      width: calc(100% - 2rem);
+      margin: 1.1rem auto 2rem auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.5rem;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .home-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .home-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .test-bar {
+      display: none;
+      max-width: 1200px;
+      width: 100%;
+      margin: 1rem auto 0 auto;
+      padding: 0 1rem;
+    }
+
+    body.in-test .test-bar {
+      display: block;
+    }
+
+    body.in-test header {
+      display: none;
+    }
+
+    body.in-test .question-meta {
+      display: none;
+    }
+
+    .test-bar-inner {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 0.75rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+    }
+
+    .test-bar-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .test-bar-info strong {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .test-bar-info span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .test-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .test-progress {
+      flex-basis: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .test-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: var(--accent-blue);
+      transition: width 0.25s ease;
+    }
+
+    .score-hero {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+      padding: 1.1rem 0.75rem;
+    }
+
+    .score-stat .big {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      line-height: 1.1;
+    }
+
+    .score-stat .label {
+      margin-top: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .review-item .rv-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .review-item .rv-mark {
+      font-weight: 700;
+    }
+
+    .review-item details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .review-item details div {
+      margin-top: 0.3rem;
+      color: var(--text-secondary);
+    }
   </style>
 </head>
 <body>
@@ -890,25 +1226,46 @@
       <span class="exam-badge">Standardized Test</span>
     </div>
     <div class="header-actions">
-      <button class="btn btn-gold" id="btnOpenRedeem">Redeem Gift Code</button>
       <button class="btn btn-soft" id="btnOpenAdmin">Generator</button>
     </div>
   </header>
 
-  <!-- Tier Pills & Topic Controls -->
-  <div class="control-bar">
+  <!-- Focused test bar (only visible while a test is running) -->
+  <div class="test-bar" id="testBar">
+    <div class="test-bar-inner">
+      <div class="test-bar-info">
+        <strong id="testBarName">Test</strong>
+        <span id="testBarProgress">Question 1 of 1</span>
+      </div>
+      <div class="test-bar-right">
+        <div class="stat-pill timer-pill" id="timerPill">Time: <span id="timerDisplay">00:00</span></div>
+        <button type="button" class="btn btn-danger" id="btnExitTest">Exit Test</button>
+      </div>
+      <div class="test-progress"><div class="test-progress-fill" id="testProgressFill"></div></div>
+    </div>
+  </div>
+
+  <!-- Main tabs -->
+  <div class="mode-tabs-wrap" id="modeTabsWrap">
+    <div class="mode-tabs" role="tablist" aria-label="Sections">
+      <button type="button" class="mode-tab active" role="tab" data-mode="practice">Practice</button>
+      <button type="button" class="mode-tab" role="tab" data-mode="custom">Custom Test</button>
+      <button type="button" class="mode-tab gift-tab" role="tab" data-mode="gift" id="tabGiftLabel">Gift Test</button>
+    </div>
+  </div>
+
+  <!-- Tab: Practice (tier pills & topic controls) -->
+  <div class="control-bar" id="practiceControls">
     <div class="tier-pills-row">
       <div class="tier-pills" role="tablist" aria-label="Grade Level Tiers">
         <button type="button" class="tier-pill" data-tier="elem">Grades 1–5</button>
         <button type="button" class="tier-pill" data-tier="mid">Grades 6–8</button>
         <button type="button" class="tier-pill active" data-tier="hs">High School</button>
-        <button type="button" class="tier-pill gift-pill" data-tier="gift" id="pillGiftTier" disabled>Gifts (Extra Hard)</button>
       </div>
 
       <div class="stats-strip">
-        <div class="stat-pill timer-pill" id="timerPill">Time: <span id="timerDisplay">00:00</span></div>
         <div class="stat-pill" id="modeIndicator">Standard Practice Mode</div>
-        <div class="stat-pill">Score: <span id="statCorrect">0</span> / <span id="statTotal">0</span></div>
+        <div class="stat-pill" id="scorePill">Score: 0 / 0</div>
       </div>
     </div>
 
@@ -940,33 +1297,59 @@
     </div>
   </div>
 
-  <!-- Active Gift Pack Banner -->
-  <div class="gift-banner-wrap" id="giftBannerWrap">
-    <div class="gift-banner">
+  <!-- Tab: Custom Test -->
+  <section class="home-card" id="customHome" style="display: none;">
+    <h2>Custom Test</h2>
+    <p>
+      Build your own test: pick the number of questions, grade levels, topics, difficulty and question types,
+      and add as many sections as you like. During a test you won't see whether answers are right or wrong.
+      You get a score (letter grade, percent and fraction) and a full answer key when you finish.
+    </p>
+    <div id="customSummary" style="display: flex; flex-direction: column; gap: 0.4rem;"></div>
+    <div class="home-actions">
+      <button type="button" class="btn btn-primary" id="btnOpenTestSetup">Customize &amp; Start Test</button>
+    </div>
+  </section>
+
+  <!-- Tab: Gift Test -->
+  <section class="home-card" id="giftHome" style="display: none;">
+    <h2>Gift Test</h2>
+    <p>
+      Gift codes unlock a one-time Extra Hard test. You get a single attempt: the timer (if any) starts as soon as you begin,
+      and your score and answer key appear when you finish.
+    </p>
+    <div class="gift-banner" id="giftActiveCard" style="display: none;">
       <div class="gift-banner-info">
-        <span class="gift-chip">GIFT PACK</span>
+        <span class="gift-chip">GIFT TEST</span>
         <span id="giftBannerLabel">Extra Hard Challenge</span>
         <span>•</span>
         <span id="giftBannerSpecs"></span>
         <span>•</span>
-        <span id="giftBannerRemaining">5 questions remaining</span>
+        <span id="giftBannerRemaining"></span>
       </div>
-      <button type="button" class="btn btn-danger" id="btnDeleteGiftPrompt" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;">Delete Gift</button>
+      <div class="home-actions">
+        <button type="button" class="btn btn-gold" id="btnStartGiftTest">Start Gift Test</button>
+        <button type="button" class="btn btn-danger" id="btnDeleteGiftPrompt" style="padding: 0.45rem 0.95rem;">Delete Gift</button>
+      </div>
     </div>
-  </div>
+    <div id="giftRedeemArea" class="home-actions">
+      <button type="button" class="btn btn-gold" id="btnOpenRedeem">Redeem Gift Code</button>
+    </div>
+  </section>
 
   <!-- Main Exam Booklet & Optical Bubble Sheet -->
-  <main>
+  <main id="workspace">
     <!-- Left: Exam Question Booklet -->
     <section class="panel" aria-label="Test Booklet">
       <div class="panel-header">
-        <span class="panel-title">Section 1 • Mathematics Test Booklet</span>
+        <span class="panel-title" id="panelTitle">Section 1 • Mathematics Test Booklet</span>
         <span class="q-badge" id="questionNumberBadge">Q1</span>
       </div>
       <div class="question-body">
         <div class="question-meta" id="questionMetaTags"></div>
         <div class="question-prompt" id="questionPrompt">Loading...</div>
         <div id="questionChoicesArea"></div>
+        <div class="pending-notice" id="pendingNotice">Your new settings will apply to the next question.</div>
       </div>
     </section>
 
@@ -1015,7 +1398,7 @@
 
         <div class="scantron-actions">
           <button type="button" class="btn btn-primary" id="btnSubmitAnswer">Submit</button>
-          <button type="button" class="btn btn-outline" id="btnSkipQuestion">Skip</button>
+          <button type="button" class="btn btn-primary" id="btnNextQuestion" style="display: none;">Next Question</button>
         </div>
 
         <div class="feedback-box" id="feedbackBox">
@@ -1035,8 +1418,8 @@
       </div>
       <div class="modal-body">
         <div class="field-group">
-          <label for="inputGiftCode">Paste Cross-Computer Gift Code (Case-Sensitive)</label>
-          <input type="text" id="inputGiftCode" placeholder="Paste code here..." autocomplete="off" />
+          <label for="inputGiftCode">Gift Code</label>
+          <input type="text" id="inputGiftCode" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false" />
         </div>
         <div class="msg-inline" id="redeemMsg"></div>
       </div>
@@ -1056,7 +1439,7 @@
       </div>
       <div class="modal-body">
         <div class="field-group">
-          <label for="inputAdminPass">Enter Password (Default: harvey2026)</label>
+          <label for="inputAdminPass">Enter Password</label>
           <input type="password" id="inputAdminPass" placeholder="Enter Password" />
         </div>
         <div class="msg-inline" id="adminAuthMsg"></div>
@@ -1085,8 +1468,8 @@
         <!-- Tab 1: Create Code -->
         <div id="tabCreate" class="tab-pane" style="display: flex; flex-direction: column; gap: 0.9rem;">
           <div class="field-group">
-            <label for="adminMemo">Custom Memo / Label (Unlimited Length)</label>
-            <input type="text" id="adminMemo" placeholder="e.g., AP Calculus & Trig Mock Section" />
+            <label for="adminMemo">Private Label (saved on this device only, not stored in the code)</label>
+            <input type="text" id="adminMemo" placeholder="e.g., AP Calculus & Trig Mock Section" autocomplete="off" />
           </div>
 
           <div class="gen-grid-2">
@@ -1139,20 +1522,23 @@
                 <option value="600">10 Minutes</option>
                 <option value="900">15 Minutes</option>
                 <option value="1500">25 Minutes (SAT Module)</option>
+                <option value="1800">30 Minutes</option>
+                <option value="2700">45 Minutes</option>
+                <option value="3600">60 Minutes</option>
               </select>
             </div>
 
             <div class="field-group">
-              <label for="adminHintRule">Explanations &amp; Solutions</label>
+              <label for="adminHintRule">Solutions in Final Results</label>
               <select id="adminHintRule">
-                <option value="show">Show Step-by-Step Solutions</option>
-                <option value="exam">Strict Exam Mode (Hide Solutions)</option>
+                <option value="show">Show correct answers &amp; step-by-step solutions</option>
+                <option value="exam">Show correct answers only (hide solutions)</option>
               </select>
             </div>
           </div>
 
           <div id="generatedCodeWrapper" style="display: none;">
-            <label style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary);">CROSS-COMPUTER GIFT CODE</label>
+            <label style="font-size: 0.74rem; font-weight: 700; color: var(--text-secondary);">GIFT CODE</label>
             <div class="code-output-box" style="margin-top: 0.3rem;">
               <span id="generatedCodeText"></span>
               <button type="button" class="btn btn-outline" id="btnCopyCode" style="padding: 0.3rem 0.75rem; font-size: 0.78rem; flex-shrink: 0;">Copy</button>
@@ -1182,6 +1568,87 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" data-close="modalGiftAdmin">Close</button>
         <button type="button" class="btn btn-primary" id="btnGenerateCode">Generate Code</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Custom Test Setup -->
+  <div class="modal-backdrop" id="modalTestSetup">
+    <div class="modal-card" style="max-width: 760px;">
+      <div class="modal-header">
+        <h2>Customize Your Test</h2>
+        <button type="button" class="btn btn-soft" data-close="modalTestSetup" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="testName">Test Name (optional)</label>
+          <input type="text" id="testName" placeholder="e.g., Friday Algebra Quiz" maxlength="60" autocomplete="off" />
+        </div>
+
+        <div class="field-group">
+          <label for="testTimeLimit">Overall Time Limit</label>
+          <select id="testTimeLimit">
+            <option value="0">Untimed</option>
+            <option value="5">5 Minutes</option>
+            <option value="10">10 Minutes</option>
+            <option value="15">15 Minutes</option>
+            <option value="25">25 Minutes (SAT Module)</option>
+            <option value="30">30 Minutes</option>
+            <option value="45">45 Minutes</option>
+            <option value="60">60 Minutes</option>
+            <option value="90">90 Minutes</option>
+            <option value="120">120 Minutes</option>
+          </select>
+        </div>
+
+        <div id="testSections" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
+
+        <div class="setup-footer-row">
+          <button type="button" class="btn btn-outline" id="btnAddSection">+ Add Section</button>
+          <span id="testTotalSummary"></span>
+        </div>
+        <div class="msg-inline" id="testSetupMsg"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="modalTestSetup">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnStartTest">Start Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: End Test Confirmation -->
+  <div class="modal-backdrop" id="modalEndTest">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2>Exit This Test?</h2>
+        <button type="button" class="btn btn-soft" data-close="modalEndTest" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.92rem; color: var(--text-primary);">
+          <strong>Warning:</strong> exiting ends the test for good. You can't come back to it. Your test is scored as it stands now,
+          and every question you haven't answered counts as incorrect.
+        </p>
+        <p id="exitGiftWarning" style="display: none; font-size: 0.88rem; color: var(--accent-red); font-weight: 600;">
+          This is a one-time gift test. Exiting uses it up.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close="modalEndTest">Keep Testing</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmEndTest">Exit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: Test Results -->
+  <div class="modal-backdrop" id="modalTestResults">
+    <div class="modal-card" style="max-width: 700px;">
+      <div class="modal-header">
+        <h2 id="resultsTitle">Test Results</h2>
+        <button type="button" class="btn btn-soft" data-close="modalTestResults" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="modal-body" id="resultsBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="btnResultsDone" data-close="modalTestResults">Done</button>
       </div>
     </div>
   </div>
@@ -1266,9 +1733,20 @@
       const STORAGE_USED_KEY = "harvey_math_used_gift_codes_v2";
       const STORAGE_CREATED_KEY = "harvey_math_created_gift_codes_v2";
       const STORAGE_ACTIVE_GIFT_KEY = "harvey_math_active_gift_v2";
-      const ADMIN_PASS = "harvey2026";
+      const STORAGE_TEST_CONFIG_KEY = "harvey_math_test_config_v1";
+      const ADMIN_PASS = "HarveyDevsPolymath11";
+
+      const TEST_TIER_LABELS = { elem: "Grades 1–5", mid: "Grades 6–8", hs: "High School" };
+      const TEST_LEVEL_LABELS = { "1": "Level 1 — Standard", "2": "Level 2 — Proficient", "3": "Level 3 — Advanced", mixed: "Mixed Levels" };
+      const TEST_FORMAT_LABELS = { mixed: "Mixed (A–E & Grid-In)", mc: "Multiple Choice (A–E)", grid: "Student-Produced (Grid-In)" };
+      const TEST_TIME_OPTIONS = [0, 5, 10, 15, 25, 30, 45, 60, 90, 120];
+      const MAX_SECTIONS = 6;
+      const MAX_SECTION_QUESTIONS = 50;
+      const MAX_TOTAL_QUESTIONS = 150;
 
       let state = {
+        test: null,
+        mode: "practice",
         currentTier: "hs",
         questionNum: 1,
         correctCount: 0,
@@ -1390,7 +1868,7 @@
         let q = null;
 
         if (tier === "gift") {
-          const giftIntensity = state.activeGift ? state.activeGift.intensity : lvl;
+          const giftIntensity = lvl; // for gift tests the "level" is the challenge intensity
           const actualTopic = topic === "all"
             ? pick(["simplify", "factoring", "quadratics", "logarithms", "trigonometry", "calculus", "systems"])
             : topic;
@@ -1403,9 +1881,7 @@
           q = generateHSQuestion(topic, lvl);
         }
 
-        const effectiveFormat = (tier === "gift" && state.activeGift && state.activeGift.format)
-          ? state.activeGift.format
-          : formatPref;
+        const effectiveFormat = formatPref;
 
         if (effectiveFormat === "mc" && q.type === "grid") {
           const num = parseFloat(q.numericValue);
@@ -1811,57 +2287,161 @@
       }
 
       /* =========================================================
-         EXACT GIFT CODE ENCODING / DECODING SYSTEM (HARVEY MATH)
-         Encodes count, topic, memo + extra customization options
-         Format: HM-<Base64Payload>-<Checksum>
+         COMPACT, SIGNED GIFT CODES
+         Format: XXXXX-XXXXX-XXXXX-XXXXX (20 base-32 characters = 100 bits)
+           47 bits of settings + one-time ID, 53 bits of HMAC-SHA256 signature.
+         Anything that isn't signed with the secret key is rejected.
       ========================================================= */
-      function computeChecksum(str) {
-        let hash = 2166136261;
-        for (let i = 0; i < str.length; i++) {
-          hash ^= str.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
+      const GIFT_SECRET = "2a4e911d2efa0a3eb79f5c93710286931fd210d54bae4f10-HarveyMath";
+      const CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+      const GIFT_TOPIC_ORDER = ["all", "simplify", "factoring", "quadratics", "logarithms", "trigonometry", "calculus", "systems"];
+      const GIFT_FORMAT_ORDER = ["mixed", "mc", "grid"];
+      const GIFT_TIME_OPTIONS = [0, 300, 600, 900, 1500, 1800, 2700, 3600];
+      const MAC_BITS = 53n;
+
+      const SHA_K = (() => {
+        const k = [];
+        for (let n = 2; k.length < 64; n++) {
+          let prime = true;
+          for (let d = 2; d * d <= n; d++) {
+            if (n % d === 0) { prime = false; break; }
+          }
+          if (prime) k.push(Math.floor((Math.cbrt(n) % 1) * 4294967296) >>> 0);
         }
-        return (hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+        return k;
+      })();
+      const SHA_H0 = [2, 3, 5, 7, 11, 13, 17, 19].map((n) => Math.floor((Math.sqrt(n) % 1) * 4294967296) >>> 0);
+
+      function sha256(bytes) {
+        const h = SHA_H0.slice();
+        const len = bytes.length;
+        const padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+        padded.set(bytes);
+        padded[len] = 0x80;
+        const view = new DataView(padded.buffer);
+        view.setUint32(padded.length - 8, Math.floor((len * 8) / 4294967296));
+        view.setUint32(padded.length - 4, (len * 8) >>> 0);
+        const w = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+        for (let off = 0; off < padded.length; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+          }
+          let [a, b, c, d, e, f, g, hh] = h;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (hh + S1 + ch + SHA_K[i] + w[i]) | 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) | 0;
+            hh = g; g = f; f = e; e = (d + t1) | 0;
+            d = c; c = b; b = a; a = (t1 + t2) | 0;
+          }
+          h[0] = (h[0] + a) | 0; h[1] = (h[1] + b) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0;
+          h[4] = (h[4] + e) | 0; h[5] = (h[5] + f) | 0; h[6] = (h[6] + g) | 0; h[7] = (h[7] + hh) | 0;
+        }
+        const out = new Uint8Array(32);
+        const ov = new DataView(out.buffer);
+        h.forEach((v, i) => ov.setUint32(i * 4, v >>> 0));
+        return out;
+      }
+
+      function hmacSha256(keyBytes, msgBytes) {
+        let key = keyBytes;
+        if (key.length > 64) key = sha256(key);
+        const ipad = new Uint8Array(64 + msgBytes.length);
+        const opad = new Uint8Array(64 + 32);
+        for (let i = 0; i < 64; i++) {
+          const kb = i < key.length ? key[i] : 0;
+          ipad[i] = kb ^ 0x36;
+          opad[i] = kb ^ 0x5c;
+        }
+        ipad.set(msgBytes, 64);
+        opad.set(sha256(ipad), 64);
+        return sha256(opad);
+      }
+
+      function giftMac(payload) {
+        const msg = new Uint8Array(6);
+        for (let i = 0; i < 6; i++) msg[5 - i] = Number((payload >> BigInt(8 * i)) & 255n);
+        const mac = hmacSha256(new TextEncoder().encode(GIFT_SECRET), msg);
+        let v = 0n;
+        for (let i = 0; i < 7; i++) v = (v << 8n) | BigInt(mac[i]);
+        return v >> 3n; // keep 53 bits
       }
 
       function createGiftCode(options) {
-        const payload = {
-          v: 2,
-          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-          m: (options.memo || "").trim() || "Extra Hard Math Pack",
-          c: Math.max(1, Math.min(50, Number(options.count) || 5)),
-          t: HARD_TOPIC_NAMES[options.topic] ? options.topic : "all",
-          i: Number(options.intensity) || 1,
-          f: options.format || "mixed",
-          s: Number(options.timeLimit) || 0,
-          h: options.hintRule || "show"
-        };
-        const jsonStr = JSON.stringify(payload);
-        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-        const sig = computeChecksum(encoded);
-        return `HM-${encoded}-${sig}`;
+        const count = Math.max(1, Math.min(50, Number(options.count) || 5));
+        const topicIdx = Math.max(0, GIFT_TOPIC_ORDER.indexOf(options.topic));
+        const intensity = Math.max(1, Math.min(3, Number(options.intensity) || 1));
+        const fmtIdx = Math.max(0, GIFT_FORMAT_ORDER.indexOf(options.format));
+        const timeIdx = Math.max(0, GIFT_TIME_OPTIONS.indexOf(Number(options.timeLimit) || 0));
+        const hint = options.hintRule === "exam" ? 1 : 0;
+        const rnd = new Uint32Array(1);
+        crypto.getRandomValues(rnd);
+        const nonce = rnd[0] & 0x3fffffff; // 30 bits
+
+        let payload = BigInt(count - 1);
+        payload = (payload << 3n) | BigInt(topicIdx);
+        payload = (payload << 2n) | BigInt(intensity - 1);
+        payload = (payload << 2n) | BigInt(fmtIdx);
+        payload = (payload << 3n) | BigInt(timeIdx);
+        payload = (payload << 1n) | BigInt(hint);
+        payload = (payload << 30n) | BigInt(nonce);
+
+        const total = (payload << MAC_BITS) | giftMac(payload);
+        let chars = "";
+        for (let i = 19; i >= 0; i--) chars += CODE_ALPHABET[Number((total >> BigInt(i * 5)) & 31n)];
+        return chars.match(/.{5}/g).join("-");
       }
 
       function parseAndValidateGiftCode(rawCode) {
-        const trimmed = rawCode.trim();
-        const parts = trimmed.split("-");
-        if (parts.length !== 3 || (parts[0] !== "HM" && parts[0] !== "HM1")) {
-          return { valid: false, error: "Invalid gift code format. Codes are case-sensitive." };
+        const clean = String(rawCode)
+          .toUpperCase()
+          .replace(/[\s-]/g, "")
+          .replace(/O/g, "0")
+          .replace(/[IL]/g, "1");
+        if (clean.length !== 20 || [...clean].some((ch) => !CODE_ALPHABET.includes(ch))) {
+          return { valid: false, error: "That doesn't look like a gift code. Codes look like XXXXX-XXXXX-XXXXX-XXXXX." };
         }
-        const [, encoded, sig] = parts;
-        if (computeChecksum(encoded) !== sig) {
+        let total = 0n;
+        for (const ch of clean) total = (total << 5n) | BigInt(CODE_ALPHABET.indexOf(ch));
+        const payload = total >> MAC_BITS;
+        const mac = total & ((1n << MAC_BITS) - 1n);
+        if (mac !== giftMac(payload)) {
           return { valid: false, error: "Code verification failed. Check for missing or altered characters." };
         }
-        try {
-          const jsonStr = decodeURIComponent(escape(atob(encoded)));
-          const data = JSON.parse(jsonStr);
-          if (!data || typeof data.c !== "number" || !data.id) {
-            return { valid: false, error: "Corrupted gift payload." };
-          }
-          return { valid: true, code: trimmed, data };
-        } catch (e) {
-          return { valid: false, error: "Unable to decode gift package." };
+
+        const nonce = Number(payload & 0x3fffffffn);
+        const hint = Number((payload >> 30n) & 1n);
+        const timeIdx = Number((payload >> 31n) & 7n);
+        const fmtIdx = Number((payload >> 34n) & 3n);
+        const intensity = Number((payload >> 36n) & 3n) + 1;
+        const topicIdx = Number((payload >> 38n) & 7n);
+        const count = Number((payload >> 41n) & 63n) + 1;
+        if (count > 50 || intensity > 3 || fmtIdx > 2) {
+          return { valid: false, error: "Corrupted gift payload." };
         }
+        const topic = GIFT_TOPIC_ORDER[topicIdx];
+        const pretty = clean.match(/.{5}/g).join("-");
+        return {
+          valid: true,
+          code: pretty,
+          data: {
+            id: nonce.toString(36),
+            m: `${HARD_TOPIC_NAMES[topic]} • ${count} Qs`,
+            c: count,
+            t: topic,
+            i: intensity,
+            f: GIFT_FORMAT_ORDER[fmtIdx],
+            s: GIFT_TIME_OPTIONS[timeIdx],
+            h: hint ? "exam" : "show"
+          }
+        };
       }
 
       /* =========================================================
@@ -1870,23 +2450,40 @@
       const selectTopic = document.getElementById("selectTopic");
       const selectSubLevel = document.getElementById("selectSubLevel");
       const selectFormat = document.getElementById("selectFormat");
-      const pillGiftTier = document.getElementById("pillGiftTier");
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function makeEl(tag, className, text) {
+        const e = document.createElement(tag);
+        if (className) e.className = className;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+
+      function openModal(id) {
+        $(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        $(id).classList.remove("open");
+      }
+
+      function anyModalOpen() {
+        return !!document.querySelector(".modal-backdrop.open");
+      }
 
       function setActiveTier(tier) {
-        if (tier === "gift" && (!state.activeGift || state.activeGift.remaining <= 0)) {
-          return;
-        }
         state.currentTier = tier;
         document.querySelectorAll(".tier-pill").forEach((pill) => {
           pill.classList.toggle("active", pill.dataset.tier === tier);
         });
         populateTopicsDropdown();
-        syncGiftBannerUI();
       }
 
       function populateTopicsDropdown() {
-        const tier = state.currentTier;
-        const list = TOPICS_BY_TIER[tier] || TOPICS_BY_TIER.hs;
+        const list = TOPICS_BY_TIER[state.currentTier] || TOPICS_BY_TIER.hs;
         selectTopic.innerHTML = "";
         for (const item of list) {
           const opt = document.createElement("option");
@@ -1894,21 +2491,15 @@
           opt.textContent = item.name;
           selectTopic.appendChild(opt);
         }
-        if (tier === "gift" && state.activeGift) {
-          selectTopic.value = state.activeGift.topic;
-          if (state.activeGift.format && state.activeGift.format !== "mixed") {
-            selectFormat.value = state.activeGift.format;
-          }
-        }
       }
 
-      function startTimerIfNeeded(seconds) {
+      function startTimerIfNeeded(seconds, onExpire) {
         if (state.timerInterval) {
           clearInterval(state.timerInterval);
           state.timerInterval = null;
         }
-        const timerPill = document.getElementById("timerPill");
-        const timerDisplay = document.getElementById("timerDisplay");
+        const timerPill = $("timerPill");
+        const timerDisplay = $("timerDisplay");
 
         if (!seconds || seconds <= 0) {
           timerPill.classList.remove("active");
@@ -1932,12 +2523,13 @@
             clearInterval(state.timerInterval);
             state.timerInterval = null;
             timerDisplay.textContent = "00:00 (Time Up)";
+            if (typeof onExpire === "function") onExpire();
           }
         }, 1000);
       }
 
       function buildGridInMatrix() {
-        const matrix = document.getElementById("gridinMatrix");
+        const matrix = $("gridinMatrix");
         matrix.innerHTML = "";
         const rows = ["/", ".", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
@@ -1958,11 +2550,7 @@
 
             btn.addEventListener("click", () => {
               if (state.submitted) return;
-              if (state.gridColumns[col] === symbol) {
-                state.gridColumns[col] = "";
-              } else {
-                state.gridColumns[col] = symbol;
-              }
+              state.gridColumns[col] = state.gridColumns[col] === symbol ? "" : symbol;
               syncGridInUI();
             });
             colDiv.appendChild(btn);
@@ -1972,134 +2560,12 @@
       }
 
       function syncGridInUI() {
-        const boxes = document.querySelectorAll("#gridinReadoutBoxes .digit-readout");
-        boxes.forEach((box, idx) => {
+        document.querySelectorAll("#gridinReadoutBoxes .digit-readout").forEach((box, idx) => {
           box.textContent = state.gridColumns[idx] || "";
         });
-
-        const bubbles = document.querySelectorAll("#gridinMatrix .mini-bubble");
-        bubbles.forEach((b) => {
-          const c = Number(b.dataset.col);
-          const v = b.dataset.val;
-          if (state.gridColumns[c] === v) {
-            b.classList.add("filled");
-          } else {
-            b.classList.remove("filled");
-          }
+        document.querySelectorAll("#gridinMatrix .mini-bubble").forEach((b) => {
+          b.classList.toggle("filled", state.gridColumns[Number(b.dataset.col)] === b.dataset.val);
         });
-      }
-
-      function syncGiftBannerUI() {
-        const bannerWrap = document.getElementById("giftBannerWrap");
-        const modeIndicator = document.getElementById("modeIndicator");
-
-        if (state.activeGift && state.activeGift.remaining > 0) {
-          pillGiftTier.disabled = false;
-          pillGiftTier.textContent = `Gifts (Extra Hard • ${state.activeGift.remaining})`;
-          bannerWrap.classList.add("active");
-          document.getElementById("giftBannerLabel").textContent = state.activeGift.memo;
-          const intLabel = INTENSITY_LABELS[state.activeGift.intensity] || "Extra Hard";
-          document.getElementById("giftBannerSpecs").textContent = intLabel;
-          document.getElementById("giftBannerRemaining").textContent =
-            `${state.activeGift.remaining} of ${state.activeGift.total} remaining`;
-          modeIndicator.textContent = state.currentTier === "gift" ? "Gift Challenge Mode" : "Standard Practice Mode";
-        } else {
-          state.activeGift = null;
-          saveJSON(STORAGE_ACTIVE_GIFT_KEY, null);
-          pillGiftTier.disabled = true;
-          pillGiftTier.textContent = "Gifts (Extra Hard)";
-          bannerWrap.classList.remove("active");
-          startTimerIfNeeded(0);
-          if (state.currentTier === "gift") {
-            setActiveTier("hs");
-          }
-          modeIndicator.textContent = "Standard Practice Mode";
-        }
-      }
-
-      function renderNextQuestion() {
-        state.submitted = false;
-        state.selectedMC = null;
-        state.gridColumns = ["", "", "", "", ""];
-
-        const tier = state.currentTier;
-        const topic = selectTopic.value;
-        const lvl = selectSubLevel.value;
-        const fmt = selectFormat.value;
-
-        const q = generateQuestion(tier, topic, lvl, fmt);
-        state.currentQuestion = q;
-
-        document.getElementById("questionNumberBadge").textContent = `Q${state.questionNum}`;
-        document.getElementById("scantronItemNum").textContent = String(state.questionNum);
-        document.getElementById("mcRowNum").textContent = `${state.questionNum}.`;
-
-        const metaEl = document.getElementById("questionMetaTags");
-        metaEl.innerHTML = "";
-        const tagTier = document.createElement("span");
-        tagTier.className = q.isGift ? "tag tag-hard" : "tag";
-        tagTier.textContent = q.tierLabel;
-        metaEl.appendChild(tagTier);
-
-        const tagTopic = document.createElement("span");
-        tagTopic.className = "tag";
-        tagTopic.textContent = q.topicLabel;
-        metaEl.appendChild(tagTopic);
-
-        const tagType = document.createElement("span");
-        tagType.className = "tag";
-        tagType.textContent = q.type === "mc" ? "Multiple Choice (A–E)" : "Student-Produced Response";
-        metaEl.appendChild(tagType);
-
-        document.getElementById("questionPrompt").textContent = q.prompt;
-
-        const choicesArea = document.getElementById("questionChoicesArea");
-        choicesArea.innerHTML = "";
-
-        const mcSec = document.getElementById("mcBubbleSection");
-        const gridSec = document.getElementById("gridInSection");
-        const instText = document.getElementById("scantronInstructionText");
-
-        if (q.type === "mc") {
-          mcSec.style.display = "block";
-          gridSec.style.display = "none";
-          instText.textContent = "Click dot (A, B, C, D, or E)";
-
-          const list = document.createElement("div");
-          list.className = "choices-list";
-          for (const ch of q.choices) {
-            const row = document.createElement("div");
-            row.className = "choice-display";
-            row.dataset.letter = ch.letter;
-            const letterEl = document.createElement("span");
-            letterEl.className = "choice-letter-label";
-            letterEl.textContent = ch.letter;
-            const textEl = document.createElement("span");
-            textEl.textContent = ch.text;
-            row.appendChild(letterEl);
-            row.appendChild(textEl);
-            list.appendChild(row);
-          }
-          choicesArea.appendChild(list);
-
-          document.querySelectorAll("#mcBubblesContainer .bubble-btn").forEach((btn) => {
-            btn.classList.remove("filled", "correct-highlight", "wrong-highlight");
-          });
-        } else {
-          mcSec.style.display = "none";
-          gridSec.style.display = "block";
-          instText.textContent = "Click dots for digits, fraction (/), or decimal (.)";
-          syncGridInUI();
-
-          const dir = document.createElement("div");
-          dir.className = "grid-in-directions";
-          dir.textContent = "Enter your numerical answer by clicking the dots in the columns on the answer sheet. Fractions (e.g., 3/4) and decimals (e.g., .75) are accepted.";
-          choicesArea.appendChild(dir);
-        }
-
-        const fb = document.getElementById("feedbackBox");
-        fb.className = "feedback-box";
-        document.getElementById("btnSubmitAnswer").disabled = false;
       }
 
       function normalizeNumericString(str) {
@@ -2116,106 +2582,723 @@
         return Number(clean);
       }
 
-      function handleAnswerSubmit() {
-        if (state.submitted || !state.currentQuestion) return;
-        const q = state.currentQuestion;
-        const fb = document.getElementById("feedbackBox");
-        const fbHead = document.getElementById("feedbackHeadline");
-        const fbExp = document.getElementById("feedbackExplanation");
+      /* =========================================================
+         VIEWS (Practice / Custom Test / Gift Test tabs, focused test mode)
+      ========================================================= */
+      function show(id, on) {
+        $(id).style.display = on ? "" : "none";
+      }
 
-        let isCorrect = false;
+      function applyView() {
+        const inTest = !!state.test;
+        const m = state.mode;
+        document.body.classList.toggle("in-test", inTest);
+        show("modeTabsWrap", !inTest);
+        show("practiceControls", !inTest && m === "practice");
+        show("customHome", !inTest && m === "custom");
+        show("giftHome", !inTest && m === "gift");
+        show("workspace", inTest || m === "practice");
+        document.querySelectorAll(".mode-tab").forEach((t) => t.classList.toggle("active", t.dataset.mode === m));
+      }
+
+      function setMode(m) {
+        if (state.test) return;
+        state.mode = m;
+        applyView();
+      }
+
+      function syncGiftUI() {
+        const g = state.activeGift;
+        if (g && !g.total) {
+          state.activeGift = null;
+          saveJSON(STORAGE_ACTIVE_GIFT_KEY, null);
+        }
+        const has = !!state.activeGift;
+        show("giftActiveCard", has);
+        show("giftRedeemArea", !has);
+        $("tabGiftLabel").textContent = has ? "Gift Test • 1 ready" : "Gift Test";
+        if (has) {
+          const gift = state.activeGift;
+          const count = gift.remaining > 0 ? gift.remaining : gift.total;
+          $("giftBannerLabel").textContent = gift.memo;
+          $("giftBannerSpecs").textContent = INTENSITY_LABELS[gift.intensity] || "Extra Hard";
+          const mins = gift.timeLimit ? `${Math.round(gift.timeLimit / 60)} min` : "Untimed";
+          $("giftBannerRemaining").textContent = `${count} questions • ${mins}`;
+        }
+      }
+
+      function describeConfig(cfg) {
+        const total = cfg.sections.reduce((n, s) => n + s.count, 0);
+        const time = cfg.timeLimitMin ? `${cfg.timeLimitMin} min` : "untimed";
+        return `${cfg.sections.length} section${cfg.sections.length === 1 ? "" : "s"} • ${total} questions • ${time}`;
+      }
+
+      function renderCustomSummary() {
+        const host = $("customSummary");
+        host.innerHTML = "";
+        const saved = loadJSON(STORAGE_TEST_CONFIG_KEY, null);
+        if (!saved) return;
+        const cfg = sanitizeTestConfig(saved);
+        host.appendChild(makeEl("strong", "", `Last test setup: ${describeConfig(cfg)}`));
+        cfg.sections.forEach((s) => {
+          const row = makeEl("div", "result-row");
+          row.appendChild(makeEl("span", "", `${s.name} (${TEST_TIER_LABELS[s.tier]})`));
+          row.appendChild(makeEl("span", "", `${s.count} Qs • ${TEST_LEVEL_LABELS[s.level]} • ${TEST_FORMAT_LABELS[s.format]}`));
+          host.appendChild(row);
+        });
+      }
+
+      /* =========================================================
+         QUESTION RENDERING (practice + test)
+      ========================================================= */
+      function generateTestQuestion(sec, seen) {
+        let q = null;
+        let tries = 0;
+        do {
+          const topic = pick(sec.topics);
+          const lvl = sec.level === "mixed" ? randInt(1, 3) : Number(sec.level);
+          q = generateQuestion(sec.tier, topic, lvl, sec.format);
+          tries++;
+        } while (seen.has(q.prompt) && tries < 15);
+        seen.add(q.prompt);
+        return q;
+      }
+
+      function updateStats() {
+        $("scorePill").textContent = `Score: ${state.correctCount} / ${state.totalAnswered}`;
+      }
+
+      function syncActionButtons() {
+        const submitBtn = $("btnSubmitAnswer");
+        const nextBtn = $("btnNextQuestion");
+        if (state.test) {
+          submitBtn.style.display = "none";
+          nextBtn.style.display = "inline-flex";
+          nextBtn.textContent = state.test.index >= state.test.plan.length - 1 ? "Finish Test" : "Next Question";
+        } else {
+          submitBtn.style.display = state.submitted ? "none" : "";
+          nextBtn.style.display = state.submitted ? "inline-flex" : "none";
+          nextBtn.textContent = "Next Question";
+        }
+      }
+
+      function updateTestBar() {
+        const t = state.test;
+        if (!t) return;
+        const n = t.plan.length;
+        $("testBarName").textContent = t.config.name || "Test";
+        $("testBarProgress").textContent = `Question ${t.index + 1} of ${n}`;
+        $("testProgressFill").style.width = `${(t.index / n) * 100}%`;
+      }
+
+      function renderNextQuestion() {
+        state.submitted = false;
+        state.selectedMC = null;
+        state.gridColumns = ["", "", "", "", ""];
+        $("pendingNotice").classList.remove("show");
+
+        let q;
+        let displayNum;
+        let badgeText;
+
+        if (state.test) {
+          const t = state.test;
+          const secIdx = t.plan[t.index];
+          q = t.questions[t.index];
+          displayNum = t.index + 1;
+          badgeText = `Q${displayNum} of ${t.plan.length}`;
+          $("panelTitle").textContent = t.config.sections.length > 1
+            ? `Section ${secIdx + 1} of ${t.config.sections.length} • ${t.config.sections[secIdx].name}`
+            : t.config.sections[secIdx].name;
+          updateTestBar();
+        } else {
+          q = generateQuestion(state.currentTier, selectTopic.value, selectSubLevel.value, selectFormat.value);
+          displayNum = state.questionNum;
+          badgeText = `Q${displayNum}`;
+          $("panelTitle").textContent = "Section 1 • Mathematics Test Booklet";
+        }
+        state.currentQuestion = q;
+
+        $("questionNumberBadge").textContent = badgeText;
+        $("scantronItemNum").textContent = String(displayNum);
+        $("mcRowNum").textContent = `${displayNum}.`;
+
+        const metaEl = $("questionMetaTags");
+        metaEl.innerHTML = "";
+        metaEl.appendChild(makeEl("span", q.isGift ? "tag tag-hard" : "tag", q.tierLabel));
+        metaEl.appendChild(makeEl("span", "tag", q.topicLabel));
+        metaEl.appendChild(makeEl("span", "tag", q.type === "mc" ? "Multiple Choice (A–E)" : "Student-Produced Response"));
+
+        $("questionPrompt").textContent = q.prompt;
+
+        const choicesArea = $("questionChoicesArea");
+        choicesArea.innerHTML = "";
+        const mcSec = $("mcBubbleSection");
+        const gridSec = $("gridInSection");
+        const instText = $("scantronInstructionText");
 
         if (q.type === "mc") {
-          if (!state.selectedMC) {
-            fb.className = "feedback-box show incorrect";
-            fbHead.textContent = "No Dot Selected";
-            fbExp.style.display = "block";
-            fbExp.textContent = "Please click dot A, B, C, D, or E before submitting.";
-            return;
+          mcSec.style.display = "block";
+          gridSec.style.display = "none";
+          instText.textContent = "Click dot (A, B, C, D, or E)";
+
+          const list = makeEl("div", "choices-list");
+          for (const ch of q.choices) {
+            const row = makeEl("div", "choice-display");
+            row.dataset.letter = ch.letter;
+            row.appendChild(makeEl("span", "choice-letter-label", ch.letter));
+            row.appendChild(makeEl("span", "", ch.text));
+            list.appendChild(row);
           }
-          isCorrect = state.selectedMC === q.correctAnswer;
+          choicesArea.appendChild(list);
 
           document.querySelectorAll("#mcBubblesContainer .bubble-btn").forEach((btn) => {
-            const letter = btn.dataset.choice;
-            if (letter === q.correctAnswer) {
-              btn.classList.add("correct-highlight");
-            } else if (letter === state.selectedMC && !isCorrect) {
-              btn.classList.add("wrong-highlight");
-            }
+            btn.classList.remove("filled", "correct-highlight", "wrong-highlight");
           });
         } else {
-          const entered = state.gridColumns.join("");
-          if (!entered) {
-            fb.className = "feedback-box show incorrect";
-            fbHead.textContent = "No Digits Selected";
-            fbExp.style.display = "block";
-            fbExp.textContent = "Please click at least one digit dot before submitting.";
-            return;
-          }
-          const userVal = normalizeNumericString(entered);
-          const targetVal = normalizeNumericString(q.correctAnswer);
-          if (!isNaN(userVal) && !isNaN(targetVal)) {
-            isCorrect = Math.abs(userVal - targetVal) < 0.001;
-          } else {
-            isCorrect = entered === q.correctAnswer;
-          }
+          mcSec.style.display = "none";
+          gridSec.style.display = "block";
+          instText.textContent = "Click dots for digits, fraction (/), or decimal (.)";
+          syncGridInUI();
+          choicesArea.appendChild(makeEl(
+            "div", "grid-in-directions",
+            "Enter your numerical answer by clicking the dots in the columns on the answer sheet. Fractions (e.g., 3/4) and decimals (e.g., .75) are accepted."
+          ));
+        }
+
+        $("feedbackBox").className = "feedback-box";
+        $("btnSubmitAnswer").disabled = false;
+        syncActionButtons();
+        if (state.test) window.scrollTo({ top: 0 });
+      }
+
+      function describeUserAnswer(q) {
+        if (q.type === "mc") {
+          const ch = q.choices.find((c) => c.letter === state.selectedMC);
+          return ch ? `${ch.letter}) ${ch.text}` : "(no answer)";
+        }
+        return state.gridColumns.join("") || "(no answer)";
+      }
+
+      function showWarning(title, text) {
+        $("feedbackBox").className = "feedback-box show incorrect";
+        $("feedbackHeadline").textContent = title;
+        $("feedbackExplanation").style.display = "block";
+        $("feedbackExplanation").textContent = text;
+      }
+
+      // Reads and grades the current answer without touching the UI.
+      function readCurrentAnswer() {
+        const q = state.currentQuestion;
+        if (q.type === "mc") {
+          if (!state.selectedMC) return { ok: false, title: "No Dot Selected", text: "Please click dot A, B, C, D, or E." };
+          return { ok: true, isCorrect: state.selectedMC === q.correctAnswer, userAnswer: describeUserAnswer(q) };
+        }
+        const entered = state.gridColumns.join("");
+        if (!entered) return { ok: false, title: "No Digits Selected", text: "Please click at least one digit dot." };
+        const userVal = normalizeNumericString(entered);
+        const targetVal = normalizeNumericString(q.correctAnswer);
+        const isCorrect = !isNaN(userVal) && !isNaN(targetVal)
+          ? Math.abs(userVal - targetVal) < 0.001
+          : entered === q.correctAnswer;
+        return { ok: true, isCorrect, userAnswer: entered };
+      }
+
+      /* ---- Practice mode: instant feedback ---- */
+      function handleAnswerSubmit() {
+        if (state.test || state.submitted || !state.currentQuestion) return;
+        const q = state.currentQuestion;
+        const r = readCurrentAnswer();
+        if (!r.ok) {
+          showWarning(r.title, `${r.text} Then submit.`);
+          return;
         }
 
         state.submitted = true;
         state.totalAnswered++;
-        if (isCorrect) state.correctCount++;
+        if (r.isCorrect) state.correctCount++;
+        updateStats();
+        $("btnSubmitAnswer").disabled = true;
 
-        document.getElementById("statCorrect").textContent = String(state.correctCount);
-        document.getElementById("statTotal").textContent = String(state.totalAnswered);
-        document.getElementById("btnSubmitAnswer").disabled = true;
-
-        fb.className = isCorrect ? "feedback-box show correct" : "feedback-box show incorrect";
-        fbHead.textContent = isCorrect
-          ? `Correct! Answer: ${q.correctDisplay}`
-          : `Incorrect. Correct Answer: ${q.correctDisplay}`;
-
-        const hideSolutions = q.isGift && state.activeGift && state.activeGift.hintRule === "exam";
-        if (hideSolutions) {
-          fbExp.style.display = "none";
-        } else {
-          fbExp.style.display = "block";
-          fbExp.textContent = q.explanation;
+        if (q.type === "mc") {
+          document.querySelectorAll("#mcBubblesContainer .bubble-btn").forEach((btn) => {
+            const letter = btn.dataset.choice;
+            if (letter === q.correctAnswer) btn.classList.add("correct-highlight");
+            else if (letter === state.selectedMC && !r.isCorrect) btn.classList.add("wrong-highlight");
+          });
         }
 
-        if (q.isGift && state.activeGift) {
-          state.activeGift.remaining = Math.max(0, state.activeGift.remaining - 1);
-          saveJSON(STORAGE_ACTIVE_GIFT_KEY, state.activeGift);
-          syncGiftBannerUI();
+        $("feedbackBox").className = r.isCorrect ? "feedback-box show correct" : "feedback-box show incorrect";
+        $("feedbackHeadline").textContent = r.isCorrect
+          ? `Correct! Answer: ${q.correctDisplay}`
+          : `Incorrect. Correct Answer: ${q.correctDisplay}`;
+        $("feedbackExplanation").style.display = "block";
+        $("feedbackExplanation").textContent = q.explanation;
+
+        syncActionButtons();
+        if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+      }
+
+      function goNextPractice() {
+        if (state.test || !state.submitted) return; // practice questions can't be skipped either
+        state.questionNum++;
+        renderNextQuestion();
+      }
+
+      // A setting change never swaps out a question you haven't answered yet.
+      function onPracticeSettingsChange() {
+        if (state.test) return;
+        if (state.submitted || !state.currentQuestion) {
+          state.questionNum++;
+          renderNextQuestion();
+        } else {
+          $("pendingNotice").classList.add("show");
         }
       }
 
       /* =========================================================
-         MODALS & GENERATOR LOGIC
+         TESTS: custom + gift. No feedback until the results screen.
       ========================================================= */
-      function openModal(id) {
-        document.getElementById(id).classList.add("open");
+      function topicsForTier(tier) {
+        return (TOPICS_BY_TIER[tier] || []).map((t) => t.id);
       }
 
-      function closeModal(id) {
-        document.getElementById(id).classList.remove("open");
+      function makeSection(index, tier) {
+        const t = tier || "hs";
+        return { name: `Section ${index + 1}`, tier: t, topics: topicsForTier(t), count: 10, level: "mixed", format: "mixed" };
       }
 
+      function defaultTestConfig() {
+        return { name: "", timeLimitMin: 0, sections: [makeSection(0, "hs")] };
+      }
+
+      function sanitizeTestConfig(raw) {
+        const base = defaultTestConfig();
+        if (!raw || typeof raw !== "object") return base;
+        const cfg = {
+          name: typeof raw.name === "string" ? raw.name.trim().slice(0, 60) : "",
+          timeLimitMin: TEST_TIME_OPTIONS.includes(Number(raw.timeLimitMin)) ? Number(raw.timeLimitMin) : 0,
+          sections: []
+        };
+        const secs = Array.isArray(raw.sections) ? raw.sections.slice(0, MAX_SECTIONS) : [];
+        secs.forEach((s, i) => {
+          if (!s || !TEST_TIER_LABELS[s.tier]) return;
+          const valid = topicsForTier(s.tier);
+          let topics = Array.isArray(s.topics) ? s.topics.filter((id) => valid.includes(id)) : [];
+          if (!topics.length) topics = valid;
+          cfg.sections.push({
+            name: typeof s.name === "string" && s.name.trim() ? s.name.trim().slice(0, 40) : `Section ${i + 1}`,
+            tier: s.tier,
+            topics,
+            count: Math.max(1, Math.min(MAX_SECTION_QUESTIONS, parseInt(s.count, 10) || 10)),
+            level: ["1", "2", "3", "mixed"].includes(String(s.level)) ? String(s.level) : "mixed",
+            format: ["mixed", "mc", "grid"].includes(s.format) ? s.format : "mixed"
+          });
+        });
+        if (!cfg.sections.length) cfg.sections = base.sections;
+        return cfg;
+      }
+
+      let testDraft = null;
+
+      function makeSelectField(id, label, options, value, onChange) {
+        const wrap = makeEl("div", "field-group");
+        const lab = makeEl("label", "", label);
+        lab.htmlFor = id;
+        const sel = document.createElement("select");
+        sel.id = id;
+        options.forEach(([val, text]) => {
+          const o = document.createElement("option");
+          o.value = val;
+          o.textContent = text;
+          sel.appendChild(o);
+        });
+        sel.value = value;
+        sel.addEventListener("change", () => onChange(sel.value));
+        wrap.appendChild(lab);
+        wrap.appendChild(sel);
+        return wrap;
+      }
+
+      function updateTotalSummary() {
+        const total = testDraft.sections.reduce((sum, s) => sum + (parseInt(s.count, 10) || 0), 0);
+        const n = testDraft.sections.length;
+        $("testTotalSummary").textContent = `${n} section${n === 1 ? "" : "s"} • ${total} question${total === 1 ? "" : "s"} total`;
+        $("btnAddSection").style.display = n >= MAX_SECTIONS ? "none" : "";
+      }
+
+      function renderTestSections() {
+        const host = $("testSections");
+        host.innerHTML = "";
+
+        testDraft.sections.forEach((sec, idx) => {
+          const card = makeEl("div", "section-card");
+
+          const head = makeEl("div", "section-card-head");
+          const nameWrap = makeEl("div", "field-group");
+          const nameLab = makeEl("label", "", `Section ${idx + 1} Name`);
+          nameLab.htmlFor = `tsName${idx}`;
+          const nameIn = document.createElement("input");
+          nameIn.type = "text";
+          nameIn.id = `tsName${idx}`;
+          nameIn.maxLength = 40;
+          nameIn.autocomplete = "off";
+          nameIn.value = sec.name;
+          nameIn.addEventListener("input", () => { sec.name = nameIn.value; });
+          nameWrap.appendChild(nameLab);
+          nameWrap.appendChild(nameIn);
+          head.appendChild(nameWrap);
+          if (testDraft.sections.length > 1) {
+            const rm = makeEl("button", "btn btn-soft", "Remove");
+            rm.type = "button";
+            rm.addEventListener("click", () => {
+              testDraft.sections.splice(idx, 1);
+              renderTestSections();
+              updateTotalSummary();
+            });
+            head.appendChild(rm);
+          }
+          card.appendChild(head);
+
+          const grid = makeEl("div", "gen-grid-2");
+          grid.appendChild(makeSelectField(
+            `tsTier${idx}`, "Grade Level", Object.entries(TEST_TIER_LABELS), sec.tier,
+            (v) => { sec.tier = v; sec.topics = topicsForTier(v); renderTestSections(); }
+          ));
+
+          const countWrap = makeEl("div", "field-group");
+          const countLab = makeEl("label", "", `Number of Questions (1–${MAX_SECTION_QUESTIONS})`);
+          countLab.htmlFor = `tsCount${idx}`;
+          const countIn = document.createElement("input");
+          countIn.type = "number";
+          countIn.id = `tsCount${idx}`;
+          countIn.min = "1";
+          countIn.max = String(MAX_SECTION_QUESTIONS);
+          countIn.value = String(sec.count);
+          countIn.addEventListener("input", () => {
+            sec.count = parseInt(countIn.value, 10) || 0;
+            updateTotalSummary();
+          });
+          countWrap.appendChild(countLab);
+          countWrap.appendChild(countIn);
+          grid.appendChild(countWrap);
+
+          grid.appendChild(makeSelectField(
+            `tsLevel${idx}`, "Difficulty", Object.entries(TEST_LEVEL_LABELS), sec.level,
+            (v) => { sec.level = v; }
+          ));
+          grid.appendChild(makeSelectField(
+            `tsFormat${idx}`, "Question Type", Object.entries(TEST_FORMAT_LABELS), sec.format,
+            (v) => { sec.format = v; }
+          ));
+          card.appendChild(grid);
+
+          const topicsBlock = makeEl("div", "");
+          topicsBlock.style.display = "flex";
+          topicsBlock.style.flexDirection = "column";
+          topicsBlock.style.gap = "0.45rem";
+
+          const tools = makeEl("div", "topic-tools");
+          tools.appendChild(makeEl("span", "", "Topics (choose at least one)"));
+          const links = makeEl("span", "");
+          const allBtn = makeEl("button", "link-btn", "Select all");
+          allBtn.type = "button";
+          allBtn.addEventListener("click", () => { sec.topics = topicsForTier(sec.tier); renderTestSections(); });
+          const noneBtn = makeEl("button", "link-btn", "Clear");
+          noneBtn.type = "button";
+          noneBtn.addEventListener("click", () => { sec.topics = []; renderTestSections(); });
+          links.appendChild(allBtn);
+          links.appendChild(noneBtn);
+          tools.appendChild(links);
+          topicsBlock.appendChild(tools);
+
+          const tg = makeEl("div", "topic-check-grid");
+          TOPICS_BY_TIER[sec.tier].forEach((tp) => {
+            const lab = makeEl("label", "topic-check");
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = sec.topics.includes(tp.id);
+            cb.addEventListener("change", () => {
+              if (cb.checked) {
+                if (!sec.topics.includes(tp.id)) sec.topics.push(tp.id);
+              } else {
+                sec.topics = sec.topics.filter((id) => id !== tp.id);
+              }
+            });
+            lab.appendChild(cb);
+            lab.appendChild(document.createTextNode(tp.name));
+            tg.appendChild(lab);
+          });
+          topicsBlock.appendChild(tg);
+          card.appendChild(topicsBlock);
+
+          host.appendChild(card);
+        });
+      }
+
+      function openTestSetup() {
+        if (state.test) return;
+        testDraft = sanitizeTestConfig(loadJSON(STORAGE_TEST_CONFIG_KEY, null));
+        $("testName").value = testDraft.name;
+        $("testTimeLimit").value = String(testDraft.timeLimitMin);
+        $("testSetupMsg").className = "msg-inline";
+        renderTestSections();
+        updateTotalSummary();
+        openModal("modalTestSetup");
+        $("testName").focus();
+      }
+
+      function startTestFromSetup() {
+        const msg = $("testSetupMsg");
+        const fail = (text) => {
+          msg.textContent = text;
+          msg.className = "msg-inline error";
+        };
+
+        testDraft.name = $("testName").value.trim();
+        testDraft.timeLimitMin = Number($("testTimeLimit").value) || 0;
+
+        let total = 0;
+        for (let i = 0; i < testDraft.sections.length; i++) {
+          const s = testDraft.sections[i];
+          const label = (s.name || "").trim() || `Section ${i + 1}`;
+          if (!s.topics.length) return fail(`"${label}" needs at least one topic.`);
+          const c = parseInt(s.count, 10);
+          if (!(c >= 1 && c <= MAX_SECTION_QUESTIONS)) {
+            return fail(`"${label}" must have between 1 and ${MAX_SECTION_QUESTIONS} questions.`);
+          }
+          total += c;
+        }
+        if (total > MAX_TOTAL_QUESTIONS) {
+          return fail(`A test can have at most ${MAX_TOTAL_QUESTIONS} questions (currently ${total}).`);
+        }
+
+        const cfg = sanitizeTestConfig(testDraft);
+        saveJSON(STORAGE_TEST_CONFIG_KEY, cfg);
+        closeModal("modalTestSetup");
+        renderCustomSummary();
+        beginTest({ ...cfg, kind: "custom", showSolutions: true });
+      }
+
+      function startGiftTest() {
+        const g = state.activeGift;
+        if (!g || state.test) return;
+        const count = g.remaining > 0 ? g.remaining : g.total;
+        beginTest({
+          kind: "gift",
+          name: g.memo,
+          timeLimitMin: (g.timeLimit || 0) / 60,
+          showSolutions: g.hintRule !== "exam",
+          sections: [{
+            name: g.memo,
+            tier: "gift",
+            topics: [g.topic],
+            count,
+            level: String(g.intensity || 1),
+            format: g.format || "mixed"
+          }]
+        });
+      }
+
+      function beginTest(cfg) {
+        const plan = [];
+        cfg.sections.forEach((s, i) => {
+          for (let k = 0; k < s.count; k++) plan.push(i);
+        });
+        const seen = new Set();
+        const questions = plan.map((secIdx) => generateTestQuestion(cfg.sections[secIdx], seen));
+        state.test = {
+          config: cfg,
+          plan,
+          questions,
+          answers: [],
+          index: 0,
+          startedAt: Date.now(),
+          finished: false
+        };
+        applyView();
+        startTimerIfNeeded(Math.round(cfg.timeLimitMin * 60), () => finishTest("time"));
+        renderNextQuestion();
+      }
+
+      // Test mode: one button records the answer and moves on. Nothing is revealed.
+      function handleTestNext() {
+        const t = state.test;
+        if (!t || t.finished) return;
+        const r = readCurrentAnswer();
+        if (!r.ok) {
+          showWarning("Answer Required", `${r.text} Questions can't be skipped.`);
+          return;
+        }
+        t.answers[t.index] = { userAnswer: r.userAnswer, isCorrect: r.isCorrect };
+        t.index++;
+        if (t.index >= t.plan.length) {
+          finishTest("complete");
+          return;
+        }
+        renderNextQuestion();
+      }
+
+      function handleEnterAction() {
+        if (state.test) handleTestNext();
+        else if (!state.submitted) handleAnswerSubmit();
+        else goNextPractice();
+      }
+
+      function formatDuration(totalSeconds) {
+        const m = Math.floor(totalSeconds / 60);
+        const s = totalSeconds % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function letterGrade(pct) {
+        const table = [[97, "A+"], [93, "A"], [90, "A-"], [87, "B+"], [83, "B"], [80, "B-"],
+          [77, "C+"], [73, "C"], [70, "C-"], [67, "D+"], [63, "D"], [60, "D-"]];
+        for (const [min, letter] of table) {
+          if (pct >= min) return letter;
+        }
+        return "F";
+      }
+
+      function finishTest(reason) {
+        const t = state.test;
+        if (!t || t.finished) return;
+        t.finished = true;
+
+        // An answer that was selected but not yet advanced counts when time runs out or you exit.
+        if (reason !== "complete" && !t.answers[t.index] && state.currentQuestion) {
+          const r = readCurrentAnswer();
+          if (r.ok) t.answers[t.index] = { userAnswer: r.userAnswer, isCorrect: r.isCorrect };
+        }
+
+        const total = t.plan.length;
+        const sections = t.config.sections.map((s) => ({ name: s.name, total: s.count, correct: 0 }));
+        let correct = 0;
+        let answered = 0;
+        const items = t.questions.map((q, i) => {
+          const a = t.answers[i];
+          if (a) answered++;
+          if (a && a.isCorrect) {
+            correct++;
+            sections[t.plan[i]].correct++;
+          }
+          return {
+            n: i + 1,
+            sectionName: t.config.sections[t.plan[i]].name,
+            prompt: q.prompt,
+            userAnswer: a ? a.userAnswer : null,
+            correct: !!(a && a.isCorrect),
+            correctDisplay: q.correctDisplay,
+            explanation: q.explanation
+          };
+        });
+
+        const summary = {
+          name: t.config.name,
+          reason,
+          total,
+          correct,
+          answered,
+          elapsed: Math.max(0, Math.round((Date.now() - t.startedAt) / 1000)),
+          sections,
+          items,
+          showSolutions: t.config.showSolutions !== false
+        };
+
+        // A gift test is a single attempt: finishing or exiting uses it up.
+        if (t.config.kind === "gift") {
+          state.activeGift = null;
+          saveJSON(STORAGE_ACTIVE_GIFT_KEY, null);
+        }
+
+        state.test = null;
+        startTimerIfNeeded(0);
+        closeModal("modalEndTest");
+        syncGiftUI();
+        applyView();
+        state.questionNum++;
+        renderNextQuestion();
+
+        renderResults(summary);
+        openModal("modalTestResults");
+      }
+
+      function renderResults(summary) {
+        $("resultsTitle").textContent = summary.name ? `${summary.name} — Results` : "Test Results";
+        const body = $("resultsBody");
+        body.innerHTML = "";
+
+        if (summary.reason === "time") {
+          body.appendChild(makeEl("div", "msg-inline error", "Time expired. Unanswered questions count as incorrect."));
+        } else if (summary.reason === "exit") {
+          body.appendChild(makeEl("div", "msg-inline error", "You exited the test early. Unanswered questions count as incorrect."));
+        }
+
+        const pct = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
+        const hero = makeEl("div", "score-hero");
+        [[letterGrade(pct), "Grade"], [`${pct}%`, "Percent"], [`${summary.correct} / ${summary.total}`, "Score"]].forEach(([big, label]) => {
+          const box = makeEl("div", "score-stat");
+          box.appendChild(makeEl("div", "big", big));
+          box.appendChild(makeEl("div", "label", label));
+          hero.appendChild(box);
+        });
+        body.appendChild(hero);
+
+        const unanswered = summary.total - summary.answered;
+        body.appendChild(makeEl(
+          "div", "",
+          `${summary.answered} answered • ${unanswered} unanswered • Time used ${formatDuration(summary.elapsed)}`
+        )).style.cssText = "font-size:0.85rem;font-weight:600;color:var(--text-secondary);text-align:center;";
+
+        if (summary.sections.length > 1) {
+          body.appendChild(makeEl("strong", "", "By Section"));
+          summary.sections.forEach((s) => {
+            const row = makeEl("div", "result-row");
+            row.appendChild(makeEl("span", "", s.name));
+            const p = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+            row.appendChild(makeEl("span", "", `${s.correct} / ${s.total} (${p}%)`));
+            body.appendChild(row);
+          });
+        }
+
+        body.appendChild(makeEl("strong", "", "Answer Key & Review"));
+        summary.items.forEach((it) => {
+          const item = makeEl("div", "review-item");
+          const head = makeEl("div", "rv-head");
+          head.appendChild(makeEl("span", "rv-meta", `Q${it.n} • ${it.sectionName}`));
+          const markText = it.userAnswer === null ? "Unanswered" : it.correct ? "Correct" : "Incorrect";
+          head.appendChild(makeEl("span", it.correct ? "rv-mark rv-good" : "rv-mark rv-bad", markText));
+          item.appendChild(head);
+          item.appendChild(makeEl("div", "", it.prompt));
+          item.appendChild(makeEl("div", it.correct ? "rv-good" : "rv-bad", `Your answer: ${it.userAnswer === null ? "(not answered)" : it.userAnswer}`));
+          if (!it.correct) item.appendChild(makeEl("div", "rv-good", `Correct answer: ${it.correctDisplay}`));
+          if (summary.showSolutions) {
+            const det = document.createElement("details");
+            det.appendChild(makeEl("summary", "", "Show solution"));
+            det.appendChild(makeEl("div", "", `Correct answer: ${it.correctDisplay}. ${it.explanation}`));
+            item.appendChild(det);
+          }
+          body.appendChild(item);
+        });
+      }
+
+      /* =========================================================
+         MODALS, GIFT REDEEM & GENERATOR LOGIC
+      ========================================================= */
       document.querySelectorAll("[data-close]").forEach((btn) => {
         btn.addEventListener("click", () => closeModal(btn.dataset.close));
       });
 
-      // Redeem Flow
-      document.getElementById("btnOpenRedeem").addEventListener("click", () => {
-        document.getElementById("inputGiftCode").value = "";
-        const msg = document.getElementById("redeemMsg");
-        msg.className = "msg-inline";
+      function openRedeem() {
+        $("inputGiftCode").value = "";
+        $("redeemMsg").className = "msg-inline";
         openModal("modalRedeem");
-      });
+        $("inputGiftCode").focus();
+      }
 
-      document.getElementById("btnConfirmRedeem").addEventListener("click", () => {
-        const raw = document.getElementById("inputGiftCode").value;
-        const msg = document.getElementById("redeemMsg");
-        const res = parseAndValidateGiftCode(raw);
+      function confirmRedeem() {
+        const msg = $("redeemMsg");
+        const res = parseAndValidateGiftCode($("inputGiftCode").value);
 
         if (!res.valid) {
           msg.textContent = res.error;
@@ -2244,32 +3327,27 @@
           total: res.data.c,
           remaining: res.data.c,
           topic: res.data.t,
-          intensity: res.data.i || 1,
-          format: res.data.f || "mixed",
-          timeLimit: res.data.s || 0,
-          hintRule: res.data.h || "show"
+          intensity: res.data.i,
+          format: res.data.f,
+          timeLimit: res.data.s,
+          hintRule: res.data.h
         };
         saveJSON(STORAGE_ACTIVE_GIFT_KEY, state.activeGift);
-
-        syncGiftBannerUI();
-        setActiveTier("gift");
-        startTimerIfNeeded(state.activeGift.timeLimit);
         closeModal("modalRedeem");
-        state.questionNum++;
-        renderNextQuestion();
-      });
+        syncGiftUI();
+        setMode("gift");
+      }
 
-      // Admin Auth Flow
-      document.getElementById("btnOpenAdmin").addEventListener("click", () => {
-        document.getElementById("inputAdminPass").value = "";
-        document.getElementById("adminAuthMsg").className = "msg-inline";
+      function openAdmin() {
+        $("inputAdminPass").value = "";
+        $("adminAuthMsg").className = "msg-inline";
         openModal("modalAdminAuth");
-      });
+        $("inputAdminPass").focus();
+      }
 
-      document.getElementById("btnVerifyAdmin").addEventListener("click", () => {
-        const val = document.getElementById("inputAdminPass").value;
-        const msg = document.getElementById("adminAuthMsg");
-        if (val === ADMIN_PASS) {
+      function verifyAdmin() {
+        const msg = $("adminAuthMsg");
+        if ($("inputAdminPass").value === ADMIN_PASS) {
           closeModal("modalAdminAuth");
           refreshAdminLists();
           openModal("modalGiftAdmin");
@@ -2277,35 +3355,32 @@
           msg.textContent = "Incorrect password.";
           msg.className = "msg-inline error";
         }
-      });
+      }
 
-      // Generator Tabs
       document.querySelectorAll("#modalGiftAdmin .tab-btn").forEach((tab) => {
         tab.addEventListener("click", () => {
           document.querySelectorAll("#modalGiftAdmin .tab-btn").forEach((t) => t.classList.remove("active"));
           tab.classList.add("active");
           document.querySelectorAll("#modalGiftAdmin .tab-pane").forEach((p) => (p.style.display = "none"));
-          const target = document.getElementById(tab.dataset.tab);
-          target.style.display = "flex";
-          document.getElementById("btnGenerateCode").style.display = tab.dataset.tab === "tabCreate" ? "inline-flex" : "none";
+          $(tab.dataset.tab).style.display = "flex";
+          $("btnGenerateCode").style.display = tab.dataset.tab === "tabCreate" ? "inline-flex" : "none";
           refreshAdminLists();
         });
       });
 
-      // Generate Code with Full Customization
-      document.getElementById("btnGenerateCode").addEventListener("click", () => {
-        const memo = document.getElementById("adminMemo").value;
-        const count = document.getElementById("adminCount").value;
-        const topic = document.getElementById("adminHardTopic").value;
-        const intensity = document.getElementById("adminIntensity").value;
-        const format = document.getElementById("adminFormat").value;
-        const timeLimit = document.getElementById("adminTimeLimit").value;
-        const hintRule = document.getElementById("adminHintRule").value;
+      function generateCode() {
+        const memo = $("adminMemo").value;
+        const count = $("adminCount").value;
+        const topic = $("adminHardTopic").value;
+        const intensity = $("adminIntensity").value;
+        const format = $("adminFormat").value;
+        const timeLimit = $("adminTimeLimit").value;
+        const hintRule = $("adminHintRule").value;
 
-        const code = createGiftCode({ memo, count, topic, intensity, format, timeLimit, hintRule });
-        document.getElementById("generatedCodeText").textContent = code;
-        document.getElementById("generatedCodeWrapper").style.display = "block";
-        document.getElementById("copyStatusMsg").className = "msg-inline";
+        const code = createGiftCode({ count, topic, intensity, format, timeLimit, hintRule });
+        $("generatedCodeText").textContent = code;
+        $("generatedCodeWrapper").style.display = "block";
+        $("copyStatusMsg").className = "msg-inline";
 
         const created = loadJSON(STORAGE_CREATED_KEY, []);
         created.unshift({
@@ -2316,26 +3391,27 @@
           intensityName: INTENSITY_LABELS[intensity] || "Standard"
         });
         saveJSON(STORAGE_CREATED_KEY, created.slice(0, 30));
-      });
+      }
 
-      // Copy Code using execCommand for iframe compatibility
-      document.getElementById("btnCopyCode").addEventListener("click", () => {
-        const codeText = document.getElementById("generatedCodeText").textContent;
-        const tempArea = document.createElement("textarea");
-        tempArea.value = codeText;
-        document.body.appendChild(tempArea);
-        tempArea.select();
+      function copyText(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand("copy");
-        document.body.removeChild(tempArea);
+        document.body.removeChild(ta);
+      }
 
-        const copyMsg = document.getElementById("copyStatusMsg");
+      $("btnCopyCode").addEventListener("click", () => {
+        copyText($("generatedCodeText").textContent);
+        const copyMsg = $("copyStatusMsg");
         copyMsg.textContent = "Gift code copied to clipboard!";
         copyMsg.className = "msg-inline success";
       });
 
       function refreshAdminLists() {
         const created = loadJSON(STORAGE_CREATED_KEY, []);
-        const savedList = document.getElementById("savedCreatedList");
+        const savedList = $("savedCreatedList");
         savedList.innerHTML = created.length
           ? ""
           : `<div style="font-size:0.84rem;color:#64748b;">No codes generated on this browser yet.</div>`;
@@ -2345,8 +3421,8 @@
           row.className = "saved-item";
           row.innerHTML = `
             <div>
-              <strong>${escapeHTML(item.memo)}</strong> (${item.count} Qs • ${escapeHTML(item.topicName)} • ${escapeHTML(item.intensityName)})<br/>
-              <span style="font-family:var(--font-mono);font-size:0.75rem;color:#475569;">${escapeHTML(item.code.slice(0, 28))}...</span>
+              <strong>${escapeHTML(item.memo)}</strong> (${Number(item.count) || 0} Qs • ${escapeHTML(item.topicName)} • ${escapeHTML(item.intensityName)})<br/>
+              <span style="font-family:var(--font-mono);font-size:0.8rem;color:#475569;">${escapeHTML(item.code)}</span>
             </div>
           `;
           const copyBtn = document.createElement("button");
@@ -2356,12 +3432,7 @@
           copyBtn.style.fontSize = "0.76rem";
           copyBtn.textContent = "Copy";
           copyBtn.addEventListener("click", () => {
-            const ta = document.createElement("textarea");
-            ta.value = item.code;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
+            copyText(item.code);
             copyBtn.textContent = "Copied!";
             setTimeout(() => (copyBtn.textContent = "Copy"), 1200);
           });
@@ -2371,9 +3442,9 @@
 
         const used = loadJSON(STORAGE_USED_KEY, []);
         const rawBytes = new Blob([JSON.stringify(used)]).size;
-        document.getElementById("usedStorageStats").textContent = `${used.length} saved codes • ${rawBytes} bytes used`;
+        $("usedStorageStats").textContent = `${used.length} saved codes • ${rawBytes} bytes used`;
 
-        const usedList = document.getElementById("usedCodesList");
+        const usedList = $("usedCodesList");
         usedList.innerHTML = used.length
           ? ""
           : `<div style="font-size:0.84rem;color:#64748b;">No redeemed codes stored.</div>`;
@@ -2391,35 +3462,31 @@
         });
       }
 
-      document.getElementById("btnDeleteAllUsed").addEventListener("click", () => {
+      $("btnDeleteAllUsed").addEventListener("click", () => {
         saveJSON(STORAGE_USED_KEY, []);
         refreshAdminLists();
       });
 
-      // Delete Active Gift Flow
-      document.getElementById("btnDeleteGiftPrompt").addEventListener("click", () => {
-        openModal("modalDeleteGift");
-      });
+      $("btnDeleteGiftPrompt").addEventListener("click", () => openModal("modalDeleteGift"));
 
-      document.getElementById("btnConfirmDeleteGift").addEventListener("click", () => {
+      $("btnConfirmDeleteGift").addEventListener("click", () => {
         state.activeGift = null;
         saveJSON(STORAGE_ACTIVE_GIFT_KEY, null);
         closeModal("modalDeleteGift");
-        syncGiftBannerUI();
-        state.questionNum++;
-        renderNextQuestion();
+        syncGiftUI();
       });
 
       /* =========================================================
          EVENT BINDINGS
       ========================================================= */
+      document.querySelectorAll(".mode-tab").forEach((tab) => {
+        tab.addEventListener("click", () => setMode(tab.dataset.mode));
+      });
+
       document.querySelectorAll(".tier-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
-          const tier = pill.dataset.tier;
-          if (tier === "gift" && (!state.activeGift || state.activeGift.remaining <= 0)) return;
-          setActiveTier(tier);
-          state.questionNum++;
-          renderNextQuestion();
+          setActiveTier(pill.dataset.tier);
+          onPracticeSettingsChange();
         });
       });
 
@@ -2437,43 +3504,89 @@
         });
       });
 
-      document.getElementById("btnClearGrid").addEventListener("click", () => {
+      $("btnClearGrid").addEventListener("click", () => {
         if (state.submitted) return;
         state.gridColumns = ["", "", "", "", ""];
         syncGridInUI();
       });
 
-      document.getElementById("btnSubmitAnswer").addEventListener("click", handleAnswerSubmit);
+      $("btnSubmitAnswer").addEventListener("click", handleAnswerSubmit);
+      $("btnNextQuestion").addEventListener("click", () => (state.test ? handleTestNext() : goNextPractice()));
 
-      document.getElementById("btnSkipQuestion").addEventListener("click", () => {
-        state.questionNum++;
-        renderNextQuestion();
+      selectTopic.addEventListener("change", onPracticeSettingsChange);
+      selectSubLevel.addEventListener("change", onPracticeSettingsChange);
+      selectFormat.addEventListener("change", onPracticeSettingsChange);
+
+      $("btnOpenTestSetup").addEventListener("click", openTestSetup);
+      $("btnAddSection").addEventListener("click", () => {
+        if (testDraft.sections.length >= MAX_SECTIONS) return;
+        testDraft.sections.push(makeSection(testDraft.sections.length, "hs"));
+        renderTestSections();
+        updateTotalSummary();
+      });
+      $("btnStartTest").addEventListener("click", startTestFromSetup);
+      $("btnStartGiftTest").addEventListener("click", startGiftTest);
+
+      $("btnExitTest").addEventListener("click", () => {
+        if (!state.test) return;
+        show("exitGiftWarning", state.test.config.kind === "gift");
+        openModal("modalEndTest");
+      });
+      $("btnConfirmEndTest").addEventListener("click", () => finishTest("exit"));
+
+      $("btnOpenRedeem").addEventListener("click", openRedeem);
+      $("btnConfirmRedeem").addEventListener("click", confirmRedeem);
+      $("btnOpenAdmin").addEventListener("click", openAdmin);
+      $("btnVerifyAdmin").addEventListener("click", verifyAdmin);
+      $("btnGenerateCode").addEventListener("click", generateCode);
+
+      // Enter key: submit passwords, codes, test setup, and answers.
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          // Never dismiss the exit warning or results by accident while a test is mid-flight.
+          const open = [...document.querySelectorAll(".modal-backdrop.open")].pop();
+          if (open && !(state.test && open.id === "modalEndTest")) closeModal(open.id);
+          return;
+        }
+        if (e.key !== "Enter" || e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+
+        const t = e.target;
+        const tag = t && t.tagName;
+
+        if (anyModalOpen()) {
+          if (tag !== "INPUT" || t.type === "checkbox") return;
+          e.preventDefault();
+          if (t.id === "inputAdminPass") verifyAdmin();
+          else if (t.id === "inputGiftCode") confirmRedeem();
+          else if (t.closest("#modalTestSetup")) startTestFromSetup();
+          else if (t.closest("#modalGiftAdmin") && $("tabCreate").style.display !== "none") generateCode();
+          return;
+        }
+
+        if ($("workspace").style.display === "none") return;
+        if (tag === "SELECT" || tag === "TEXTAREA" || tag === "INPUT" || tag === "A") return;
+        // Focused action buttons keep their native Enter-to-click behavior.
+        if (tag === "BUTTON" && !t.classList.contains("bubble-btn") && !t.classList.contains("mini-bubble")) return;
+        // Enter on a focused answer bubble would re-toggle it, so treat it as "submit" instead.
+        e.preventDefault();
+        handleEnterAction();
       });
 
-      selectTopic.addEventListener("change", () => {
-        state.questionNum++;
-        renderNextQuestion();
-      });
-
-      selectSubLevel.addEventListener("change", () => {
-        state.questionNum++;
-        renderNextQuestion();
-      });
-
-      selectFormat.addEventListener("change", () => {
-        state.questionNum++;
-        renderNextQuestion();
+      window.addEventListener("beforeunload", (e) => {
+        if (state.test && !state.test.finished) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
       });
 
       /* =========================================================
          INITIALIZE EXAM
       ========================================================= */
       buildGridInMatrix();
-      syncGiftBannerUI();
       populateTopicsDropdown();
-      if (state.activeGift && state.activeGift.timeLimit) {
-        startTimerIfNeeded(state.activeGift.timeLimit);
-      }
+      syncGiftUI();
+      renderCustomSummary();
+      applyView();
       renderNextQuestion();
     })();
   </script>
