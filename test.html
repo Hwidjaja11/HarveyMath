@@ -915,6 +915,16 @@
       flex: 1;
     }
 
+    .gen-grid-2 .field-group {
+      min-width: 0;
+    }
+
+    .gen-grid-2 select,
+    .gen-grid-2 input {
+      width: 100%;
+      min-width: 0;
+    }
+
 
     .topic-check-grid {
       display: grid;
@@ -1249,7 +1259,6 @@
   <div class="mode-tabs-wrap" id="modeTabsWrap">
     <div class="mode-tabs" role="tablist" aria-label="Sections">
       <button type="button" class="mode-tab active" role="tab" data-mode="practice">Practice</button>
-      <button type="button" class="mode-tab" role="tab" data-mode="custom">Custom Test</button>
       <button type="button" class="mode-tab gift-tab" role="tab" data-mode="gift" id="tabGiftLabel">Gift Test</button>
     </div>
   </div>
@@ -1294,34 +1303,21 @@
           </select>
         </div>
       </div>
+      <button type="button" class="btn btn-primary" id="btnOpenTestSetup">Build Custom Test</button>
     </div>
   </div>
-
-  <!-- Tab: Custom Test -->
-  <section class="home-card" id="customHome" style="display: none;">
-    <h2>Custom Test</h2>
-    <p>
-      Build your own test: pick the number of questions, grade levels, topics, difficulty and question types,
-      and add as many sections as you like. During a test you won't see whether answers are right or wrong.
-      You get a score (letter grade, percent and fraction) and a full answer key when you finish.
-    </p>
-    <div id="customSummary" style="display: flex; flex-direction: column; gap: 0.4rem;"></div>
-    <div class="home-actions">
-      <button type="button" class="btn btn-primary" id="btnOpenTestSetup">Customize &amp; Start Test</button>
-    </div>
-  </section>
 
   <!-- Tab: Gift Test -->
   <section class="home-card" id="giftHome" style="display: none;">
     <h2>Gift Test</h2>
     <p>
-      Gift codes unlock a one-time Extra Hard test. You get a single attempt: the timer (if any) starts as soon as you begin,
+      Gift codes unlock a one-time test, from Easy up to Extra Hard. You get a single attempt: the timer (if any) starts as soon as you begin,
       and your score and answer key appear when you finish.
     </p>
     <div class="gift-banner" id="giftActiveCard" style="display: none;">
       <div class="gift-banner-info">
         <span class="gift-chip">GIFT TEST</span>
-        <span id="giftBannerLabel">Extra Hard Challenge</span>
+        <span id="giftBannerLabel">Gift Test</span>
         <span>•</span>
         <span id="giftBannerSpecs"></span>
         <span>•</span>
@@ -1479,9 +1475,9 @@
             </div>
 
             <div class="field-group">
-              <label for="adminHardTopic">Hard Math Topic</label>
+              <label for="adminHardTopic">Math Topic</label>
               <select id="adminHardTopic">
-                <option value="all">All Harder Topics (Random Mix)</option>
+                <option value="all">All Topics (Random Mix)</option>
                 <option value="simplify">Simplifying Algebra</option>
                 <option value="factoring">Factoring Quadratics</option>
                 <option value="quadratics">Quadratics (Solve for x)</option>
@@ -1495,8 +1491,10 @@
 
           <div class="gen-grid-2">
             <div class="field-group">
-              <label for="adminIntensity">Challenge Intensity</label>
+              <label for="adminIntensity">Difficulty</label>
               <select id="adminIntensity">
+                <option value="easy">Easy (Warm-Up)</option>
+                <option value="medium">Medium</option>
                 <option value="1">Standard Extra Hard</option>
                 <option value="2">Honors / Competition</option>
                 <option value="3">Olympiad / Extreme</option>
@@ -1531,8 +1529,8 @@
             <div class="field-group">
               <label for="adminHintRule">Solutions in Final Results</label>
               <select id="adminHintRule">
-                <option value="show">Show correct answers &amp; step-by-step solutions</option>
-                <option value="exam">Show correct answers only (hide solutions)</option>
+                <option value="show">Answers + solutions</option>
+                <option value="exam">Answers only (hide solutions)</option>
               </select>
             </div>
           </div>
@@ -1580,6 +1578,9 @@
         <button type="button" class="btn btn-soft" data-close="modalTestSetup" style="padding: 0.3rem 0.65rem;">✕</button>
       </div>
       <div class="modal-body">
+        <p style="font-size: 0.86rem; color: var(--text-secondary);">
+          Tests don't show right or wrong answers while you take them. You get a grade, score and a full answer key when you finish.
+        </p>
         <div class="field-group">
           <label for="testName">Test Name (optional)</label>
           <input type="text" id="testName" placeholder="e.g., Friday Algebra Quiz" maxlength="60" autocomplete="off" />
@@ -1699,7 +1700,7 @@
           { id: "hs_trig", name: "Right-Triangle & Unit Circle Trig" }
         ],
         gift: [
-          { id: "all", name: "All Harder Topics (Random Mix)" },
+          { id: "all", name: "All Topics (Random Mix)" },
           { id: "simplify", name: "Simplifying Algebra" },
           { id: "factoring", name: "Factoring Quadratics" },
           { id: "quadratics", name: "Quadratics (Solve for x)" },
@@ -1711,7 +1712,7 @@
       };
 
       const HARD_TOPIC_NAMES = {
-        all: "All Harder Topics (Random Mix)",
+        all: "All Topics (Random Mix)",
         simplify: "Simplifying Algebra",
         factoring: "Factoring Quadratics",
         quadratics: "Quadratics (Solve for x)",
@@ -1722,6 +1723,8 @@
       };
 
       const INTENSITY_LABELS = {
+        easy: "Easy (Warm-Up)",
+        medium: "Medium",
         1: "Standard Extra Hard",
         2: "Honors / Competition",
         3: "Olympiad / Extreme"
@@ -1868,11 +1871,11 @@
         let q = null;
 
         if (tier === "gift") {
-          const giftIntensity = lvl; // for gift tests the "level" is the challenge intensity
+          const giftIntensity = level; // for gift tests the "level" is the difficulty (easy / medium / 1 / 2 / 3)
           const actualTopic = topic === "all"
             ? pick(["simplify", "factoring", "quadratics", "logarithms", "trigonometry", "calculus", "systems"])
             : topic;
-          q = generateHardGiftQuestion(actualTopic, giftIntensity);
+          q = generateGiftQuestion(actualTopic, giftIntensity);
         } else if (tier === "elem") {
           q = generateElemQuestion(topic, lvl);
         } else if (tier === "mid") {
@@ -2130,6 +2133,160 @@
         };
       }
 
+      /* --- Easier Gift Questions (Easy = warm-up, Medium = one step up) --- */
+      function generateGiftQuestion(topic, level) {
+        if (level === "easy" || level === "medium") return generateEasyGiftQuestion(topic, level);
+        return generateHardGiftQuestion(topic, Number(level) || 1);
+      }
+
+      function generateEasyGiftQuestion(topic, level) {
+        const medium = level === "medium";
+        const base = { tierLabel: medium ? "Gifts (Medium)" : "Gifts (Easy)", isGift: true };
+        const gridQ = (topicLabel, prompt, value, explanation) => ({
+          ...base,
+          topicLabel,
+          type: "grid",
+          prompt,
+          correctAnswer: String(value),
+          numericValue: value,
+          correctDisplay: String(value),
+          explanation
+        });
+
+        if (topic === "simplify") {
+          if (!medium) {
+            const a = randInt(2, 6);
+            const b = randInt(2, 6);
+            const ans = `${a + b}x`;
+            const mc = buildFiveChoices(ans, [`${a * b}x`, `${a + b}x²`, `${a + b + 1}x`, `${Math.abs(a - b) + 1}x`, `${a + b - 1}x`]);
+            return {
+              ...base, topicLabel: "Simplifying Algebra", type: "mc",
+              prompt: `Simplify: ${a}x + ${b}x`, ...mc,
+              explanation: `Combine like terms: ${a}x + ${b}x = ${a + b}x.`
+            };
+          }
+          const a = randInt(2, 5);
+          const b = randInt(2, 6);
+          const c = randInt(2, 5);
+          const ans = `${a + c}x + ${a * b}`;
+          const mc = buildFiveChoices(ans, [
+            `${a + c}x + ${b}`, `${a * c}x + ${a * b}`, `${a + c}x + ${a + b}`, `${a + c + 1}x + ${a * b}`, `${a * b}x + ${a + c}`
+          ]);
+          return {
+            ...base, topicLabel: "Simplifying Algebra", type: "mc",
+            prompt: `Expand and simplify: ${a}(x + ${b}) + ${c}x`, ...mc,
+            explanation: `Distribute ${a} to get ${a}x + ${a * b}. Then combine ${a}x + ${c}x = ${a + c}x, giving ${ans}.`
+          };
+        }
+
+        if (topic === "factoring") {
+          const p = randInt(1, 5);
+          const q = randInt(p + 1, 7);
+          if (!medium) {
+            const ans = `(x + ${p})(x + ${q})`;
+            const mc = buildFiveChoices(ans, [
+              `(x − ${p})(x − ${q})`, `(x + ${p})(x − ${q})`, `(x − ${p})(x + ${q})`, `(x + ${p + 1})(x + ${q})`
+            ]);
+            return {
+              ...base, topicLabel: "Factoring Quadratics", type: "mc",
+              prompt: `Factor: x² + ${p + q}x + ${p * q}`, ...mc,
+              explanation: `${p} and ${q} multiply to ${p * q} and add to ${p + q}, so the expression factors as ${ans}.`
+            };
+          }
+          const ans = `(x − ${p})(x − ${q})`;
+          const mc = buildFiveChoices(ans, [
+            `(x + ${p})(x + ${q})`, `(x − ${p})(x + ${q})`, `(x + ${p})(x − ${q})`, `(x − ${p + 1})(x − ${q})`
+          ]);
+          return {
+            ...base, topicLabel: "Factoring Quadratics", type: "mc",
+            prompt: `Factor: x² − ${p + q}x + ${p * q}`, ...mc,
+            explanation: `−${p} and −${q} multiply to ${p * q} and add to −${p + q}, so the expression factors as ${ans}.`
+          };
+        }
+
+        if (topic === "quadratics") {
+          if (!medium) {
+            const r = randInt(2, 12);
+            return gridQ("Quadratics (Solve for x)", `If x² = ${r * r} and x > 0, what is the value of x?`, r,
+              `The positive square root of ${r * r} is ${r}.`);
+          }
+          const r1 = randInt(1, 4);
+          const r2 = randInt(r1 + 1, 8);
+          return gridQ("Quadratics (Solve for x)",
+            `If x² − ${r1 + r2}x + ${r1 * r2} = 0 and x > ${r1}, what is the value of x?`, r2,
+            `Factoring gives (x − ${r1})(x − ${r2}) = 0, so x = ${r1} or x = ${r2}. Since x > ${r1}, x = ${r2}.`);
+        }
+
+        if (topic === "logarithms") {
+          const b = pick(medium ? [2, 3, 4, 5] : [2, 3, 5, 10]);
+          const exp = medium ? randInt(2, 4) : randInt(2, 3);
+          const arg = Math.pow(b, exp);
+          if (!medium) {
+            return gridQ("Logarithms", `Evaluate: log_${b}(${arg})`, exp, `Since ${b}^${exp} = ${arg}, log_${b}(${arg}) = ${exp}.`);
+          }
+          const extra = randInt(1, 4);
+          return gridQ("Logarithms", `Evaluate: log_${b}(${arg}) + ${extra}`, exp + extra,
+            `Since ${b}^${exp} = ${arg}, log_${b}(${arg}) = ${exp}, plus ${extra} = ${exp + extra}.`);
+        }
+
+        if (topic === "trigonometry") {
+          const easy = [
+            ["sin(π/6)", "1/2", ["√3/2", "1", "√2/2", "0"]],
+            ["cos(π/3)", "1/2", ["√3/2", "1", "√2/2", "0"]],
+            ["sin(π/2)", "1", ["0", "1/2", "-1", "√2/2"]],
+            ["cos(0)", "1", ["0", "-1", "1/2", "√3/2"]],
+            ["tan(π/4)", "1", ["0", "√3", "1/2", "-1"]],
+            ["sin(0)", "0", ["1", "-1", "1/2", "√3/2"]],
+            ["cos(π/2)", "0", ["1", "-1", "1/2", "√2/2"]]
+          ];
+          const med = [
+            ["sin(π/3)", "√3/2", ["1/2", "√2/2", "-√3/2", "1"]],
+            ["cos(π/6)", "√3/2", ["1/2", "√2/2", "-√3/2", "√3/3"]],
+            ["cos(π)", "-1", ["1", "0", "-1/2", "-√3/2"]],
+            ["sin(3π/2)", "-1", ["1", "0", "-1/2", "3/2"]],
+            ["cos(2π/3)", "-1/2", ["1/2", "-√3/2", "√3/2", "-1"]],
+            ["sin(5π/6)", "1/2", ["-1/2", "√3/2", "-√3/2", "√2/2"]],
+            ["tan(π/3)", "√3", ["√3/3", "1", "-√3", "0"]]
+          ];
+          const [expr, ans, dist] = pick(medium ? med : easy);
+          const mc = buildFiveChoices(ans, dist);
+          return {
+            ...base, topicLabel: "Trigonometry (Unit Circle)", type: "mc",
+            prompt: `On the unit circle, what is ${expr}?`, ...mc,
+            gridEquivalent: gridEquivalentFor(ans),
+            explanation: `From the unit circle's reference angles, ${expr} = ${ans}.`
+          };
+        }
+
+        if (topic === "calculus") {
+          const x = randInt(1, medium ? 3 : 4);
+          if (!medium) {
+            const a = randInt(2, 6);
+            const b = randInt(1, 8);
+            const v = 2 * a * x + b;
+            return gridQ("Calculus (Derivatives)", `Let f(x) = ${a}x² + ${b}x. What is the value of f′(${x})?`, v,
+              `By the power rule, f′(x) = ${2 * a}x + ${b}. At x = ${x}: ${2 * a * x} + ${b} = ${v}.`);
+          }
+          const a = randInt(2, 5);
+          const b = randInt(2, 8);
+          const v = 3 * a * x * x + b;
+          return gridQ("Calculus (Derivatives)", `Let f(x) = ${a}x³ + ${b}x − 7. What is the value of f′(${x})?`, v,
+            `By the power rule, f′(x) = ${3 * a}x² + ${b}. At x = ${x}: ${3 * a * x * x} + ${b} = ${v}.`);
+        }
+
+        // systems of equations
+        if (!medium) {
+          const x = randInt(3, 9);
+          const y = randInt(1, x - 1);
+          return gridQ("Systems of Equations", `If x + y = ${x + y} and x − y = ${x - y}, what is the value of x?`, x,
+            `Adding the equations gives 2x = ${2 * x}, so x = ${x}.`);
+        }
+        const x = randInt(1, 8);
+        const y = randInt(1, 8);
+        return gridQ("Systems of Equations", `If x + y = ${x + y} and 2x + y = ${2 * x + y}, what is the value of x?`, x,
+          `Subtracting the first equation from the second gives x = ${2 * x + y} − ${x + y} = ${x}.`);
+      }
+
       /* --- Extra Hard Gift Pack Questions (Scaled by Intensity) --- */
       function generateHardGiftQuestion(topic, intensity = 1) {
         const scale = Number(intensity) || 1;
@@ -2295,6 +2452,7 @@
       const GIFT_SECRET = "2a4e911d2efa0a3eb79f5c93710286931fd210d54bae4f10-HarveyMath";
       const CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
       const GIFT_TOPIC_ORDER = ["all", "simplify", "factoring", "quadratics", "logarithms", "trigonometry", "calculus", "systems"];
+      const GIFT_LEVEL_ORDER = ["easy", "medium", "1", "2", "3"];
       const GIFT_FORMAT_ORDER = ["mixed", "mc", "grid"];
       const GIFT_TIME_OPTIONS = [0, 300, 600, 900, 1500, 1800, 2700, 3600];
       const MAC_BITS = 53n;
@@ -2377,21 +2535,21 @@
       function createGiftCode(options) {
         const count = Math.max(1, Math.min(50, Number(options.count) || 5));
         const topicIdx = Math.max(0, GIFT_TOPIC_ORDER.indexOf(options.topic));
-        const intensity = Math.max(1, Math.min(3, Number(options.intensity) || 1));
+        const levelIdx = Math.max(0, GIFT_LEVEL_ORDER.indexOf(String(options.intensity)));
         const fmtIdx = Math.max(0, GIFT_FORMAT_ORDER.indexOf(options.format));
         const timeIdx = Math.max(0, GIFT_TIME_OPTIONS.indexOf(Number(options.timeLimit) || 0));
         const hint = options.hintRule === "exam" ? 1 : 0;
         const rnd = new Uint32Array(1);
         crypto.getRandomValues(rnd);
-        const nonce = rnd[0] & 0x3fffffff; // 30 bits
+        const nonce = rnd[0] & 0x1fffffff; // 29 bits
 
         let payload = BigInt(count - 1);
         payload = (payload << 3n) | BigInt(topicIdx);
-        payload = (payload << 2n) | BigInt(intensity - 1);
+        payload = (payload << 3n) | BigInt(levelIdx);
         payload = (payload << 2n) | BigInt(fmtIdx);
         payload = (payload << 3n) | BigInt(timeIdx);
         payload = (payload << 1n) | BigInt(hint);
-        payload = (payload << 30n) | BigInt(nonce);
+        payload = (payload << 29n) | BigInt(nonce);
 
         const total = (payload << MAC_BITS) | giftMac(payload);
         let chars = "";
@@ -2416,14 +2574,14 @@
           return { valid: false, error: "Code verification failed. Check for missing or altered characters." };
         }
 
-        const nonce = Number(payload & 0x3fffffffn);
-        const hint = Number((payload >> 30n) & 1n);
-        const timeIdx = Number((payload >> 31n) & 7n);
-        const fmtIdx = Number((payload >> 34n) & 3n);
-        const intensity = Number((payload >> 36n) & 3n) + 1;
+        const nonce = Number(payload & 0x1fffffffn);
+        const hint = Number((payload >> 29n) & 1n);
+        const timeIdx = Number((payload >> 30n) & 7n);
+        const fmtIdx = Number((payload >> 33n) & 3n);
+        const levelIdx = Number((payload >> 35n) & 7n);
         const topicIdx = Number((payload >> 38n) & 7n);
         const count = Number((payload >> 41n) & 63n) + 1;
-        if (count > 50 || intensity > 3 || fmtIdx > 2) {
+        if (count > 50 || levelIdx > 4 || fmtIdx > 2) {
           return { valid: false, error: "Corrupted gift payload." };
         }
         const topic = GIFT_TOPIC_ORDER[topicIdx];
@@ -2436,7 +2594,7 @@
             m: `${HARD_TOPIC_NAMES[topic]} • ${count} Qs`,
             c: count,
             t: topic,
-            i: intensity,
+            i: GIFT_LEVEL_ORDER[levelIdx],
             f: GIFT_FORMAT_ORDER[fmtIdx],
             s: GIFT_TIME_OPTIONS[timeIdx],
             h: hint ? "exam" : "show"
@@ -2595,7 +2753,6 @@
         document.body.classList.toggle("in-test", inTest);
         show("modeTabsWrap", !inTest);
         show("practiceControls", !inTest && m === "practice");
-        show("customHome", !inTest && m === "custom");
         show("giftHome", !inTest && m === "gift");
         show("workspace", inTest || m === "practice");
         document.querySelectorAll(".mode-tab").forEach((t) => t.classList.toggle("active", t.dataset.mode === m));
@@ -2621,31 +2778,10 @@
           const gift = state.activeGift;
           const count = gift.remaining > 0 ? gift.remaining : gift.total;
           $("giftBannerLabel").textContent = gift.memo;
-          $("giftBannerSpecs").textContent = INTENSITY_LABELS[gift.intensity] || "Extra Hard";
+          $("giftBannerSpecs").textContent = INTENSITY_LABELS[gift.intensity] || "Gift Test";
           const mins = gift.timeLimit ? `${Math.round(gift.timeLimit / 60)} min` : "Untimed";
           $("giftBannerRemaining").textContent = `${count} questions • ${mins}`;
         }
-      }
-
-      function describeConfig(cfg) {
-        const total = cfg.sections.reduce((n, s) => n + s.count, 0);
-        const time = cfg.timeLimitMin ? `${cfg.timeLimitMin} min` : "untimed";
-        return `${cfg.sections.length} section${cfg.sections.length === 1 ? "" : "s"} • ${total} questions • ${time}`;
-      }
-
-      function renderCustomSummary() {
-        const host = $("customSummary");
-        host.innerHTML = "";
-        const saved = loadJSON(STORAGE_TEST_CONFIG_KEY, null);
-        if (!saved) return;
-        const cfg = sanitizeTestConfig(saved);
-        host.appendChild(makeEl("strong", "", `Last test setup: ${describeConfig(cfg)}`));
-        cfg.sections.forEach((s) => {
-          const row = makeEl("div", "result-row");
-          row.appendChild(makeEl("span", "", `${s.name} (${TEST_TIER_LABELS[s.tier]})`));
-          row.appendChild(makeEl("span", "", `${s.count} Qs • ${TEST_LEVEL_LABELS[s.level]} • ${TEST_FORMAT_LABELS[s.format]}`));
-          host.appendChild(row);
-        });
       }
 
       /* =========================================================
@@ -2656,7 +2792,7 @@
         let tries = 0;
         do {
           const topic = pick(sec.topics);
-          const lvl = sec.level === "mixed" ? randInt(1, 3) : Number(sec.level);
+          const lvl = sec.level === "mixed" ? randInt(1, 3) : sec.tier === "gift" ? sec.level : Number(sec.level);
           q = generateQuestion(sec.tier, topic, lvl, sec.format);
           tries++;
         } while (seen.has(q.prompt) && tries < 15);
@@ -3076,7 +3212,6 @@
         const cfg = sanitizeTestConfig(testDraft);
         saveJSON(STORAGE_TEST_CONFIG_KEY, cfg);
         closeModal("modalTestSetup");
-        renderCustomSummary();
         beginTest({ ...cfg, kind: "custom", showSolutions: true });
       }
 
@@ -3094,7 +3229,7 @@
             tier: "gift",
             topics: [g.topic],
             count,
-            level: String(g.intensity || 1),
+            level: String(g.intensity || "1"),
             format: g.format || "mixed"
           }]
         });
@@ -3349,7 +3484,7 @@
         const msg = $("adminAuthMsg");
         if ($("inputAdminPass").value === ADMIN_PASS) {
           closeModal("modalAdminAuth");
-          refreshAdminLists();
+          document.querySelector('#modalGiftAdmin .tab-btn[data-tab="tabCreate"]').click();
           openModal("modalGiftAdmin");
         } else {
           msg.textContent = "Incorrect password.";
@@ -3385,10 +3520,10 @@
         const created = loadJSON(STORAGE_CREATED_KEY, []);
         created.unshift({
           code,
-          memo: memo.trim() || "Extra Hard Math Pack",
+          memo: memo.trim() || "Gift Math Pack",
           count: Math.max(1, Math.min(50, Number(count) || 5)),
           topicName: HARD_TOPIC_NAMES[topic] || "All Harder Topics",
-          intensityName: INTENSITY_LABELS[intensity] || "Standard"
+          intensityName: INTENSITY_LABELS[intensity] || "Standard Extra Hard"
         });
         saveJSON(STORAGE_CREATED_KEY, created.slice(0, 30));
       }
@@ -3585,7 +3720,6 @@
       buildGridInMatrix();
       populateTopicsDropdown();
       syncGiftUI();
-      renderCustomSummary();
       applyView();
       renderNextQuestion();
     })();
